@@ -1,15 +1,13 @@
 "use client";
 
-import React, { createContext, useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import Meta from "../components/meta/Meta";
 import FormCloseOpenBtn from "../components/FormCloseOpenBtn";
 import Preview from "../components/preview/ui/Preview";
-import { getDefaultResumeData } from "../components/utility/DefaultResumeData";
 import dynamic from "next/dynamic";
 import Form from "../components/form/ui/Form";
 import { useLocale } from "next-intl";
-
-const ResumeContext = createContext(null);
+import useResumeStore from "../store/useResumeStore";
 
 // server side rendering false
 const Print = dynamic(() => import("../components/utility/WinPrint"), {
@@ -19,50 +17,23 @@ const Print = dynamic(() => import("../components/utility/WinPrint"), {
 export default function Builder() {
   // Use next-intl hook for locale
   const locale = useLocale();
+  const { formClose, setFormClose, initializeFromStorage, resetResumeData } = useResumeStore();
 
-  // Initialize with fallback data - will be reset after mount with proper translations
-  const [resumeData, setResumeData] = useState(() => getDefaultResumeData());
-
-  // Sync resume data when locale changes
+  // Initialize from localStorage on mount
   useEffect(() => {
-    // Only reset if we have default data that needs translation
+    initializeFromStorage();
+  }, []);
+
+  // Sync resume data when locale changes (if no stored data)
+  useEffect(() => {
     const storedData = localStorage.getItem('atsresume-data');
     if (!storedData) {
-      setResumeData(getDefaultResumeData(locale));
+      resetResumeData(locale);
     }
   }, [locale]);
 
-  // form hide/show
-  const [formClose, setFormClose] = useState(false);
-
-  // profile picture
-  const handleProfilePicture = (e) => {
-    const file = e.target.files[0];
-
-    if (file instanceof Blob) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setResumeData({ ...resumeData, profilePicture: event.target.result });
-      };
-      reader.readAsDataURL(file);
-    } else {
-      console.error("Invalid file type");
-    }
-  };
-
-  const handleChange = (e) => {
-    setResumeData({ ...resumeData, [e.target.name]: e.target.value });
-  };
-
   return (
-    <ResumeContext.Provider
-      value={{
-        resumeData,
-        setResumeData,
-        handleProfilePicture,
-        handleChange,
-      }}
-    >
+    <>
       {/* English Meta */}
       <Meta
         title="ATSResume | Get hired with an ATS-optimized resume"
@@ -83,7 +54,6 @@ export default function Builder() {
       </div>
       <FormCloseOpenBtn formClose={formClose} setFormClose={setFormClose} />
       <Print />
-    </ResumeContext.Provider>
+    </>
   );
 }
-export { ResumeContext };

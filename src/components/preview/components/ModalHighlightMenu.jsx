@@ -2,7 +2,7 @@
 
 import React from "react";
 import {HighlightMenu} from "react-highlight-menu";
-import {FaAlignCenter, FaAlignLeft, FaAlignRight, FaBold, FaItalic, FaMinus, FaPlus, FaUnderline} from "react-icons/fa";
+import {FaAlignCenter, FaAlignLeft, FaAlignRight, FaAlignJustify, FaBold, FaItalic, FaMinus, FaPlus, FaUnderline} from "react-icons/fa";
 import useKeyboardShortcut from "../../../hooks/useKeyboardShortcut";
 import { useTranslations } from "next-intl";
 
@@ -50,11 +50,14 @@ const ModalHighlightMenu = () => {
           <MenuButton title={t("editor.bold")} icon={<FaBold/>} onClick={toggleBold}/>
           <MenuButton title={t("editor.italic")} icon={<FaItalic/>} onClick={toggleItalic}/>
           <MenuButton title={t("editor.underline")} icon={<FaUnderline/>} onClick={toggleUnderline}/>
+          <div className="w-px h-5 bg-gray-300 mx-1"/>
           <MenuButton title={t("editor.increaseFontSize")} icon={<FaPlus/>} onClick={() => changeFontSize(4)}/>
           <MenuButton title={t("editor.decreaseFontSize")} icon={<FaMinus/>} onClick={() => changeFontSize(2)}/>
+          <div className="w-px h-5 bg-gray-300 mx-1"/>
           <MenuButton title={t("editor.alignLeft")} icon={<FaAlignLeft/>} onClick={() => alignText("Left")}/>
           <MenuButton title={t("editor.alignCenter")} icon={<FaAlignCenter/>} onClick={() => alignText("Center")}/>
           <MenuButton title={t("editor.alignRight")} icon={<FaAlignRight/>} onClick={() => alignText("Right")}/>
+          <MenuButton title={t("editor.alignJustify")} icon={<FaAlignJustify/>} onClick={() => alignText("Full")}/>
         </>
       )}
     />

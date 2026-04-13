@@ -1,35 +1,43 @@
 "use client";
 
-import React from 'react';
-import {handleLanguage} from "../utils/handleLanguage";
-import {BsTrash3} from "react-icons/bs";
-import {removeLanguage} from "../utils/removeLanguage";
+import React from "react";
+import { BsTrash3 } from "react-icons/bs";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
+import useResumeStore from "../../../../../store/useResumeStore";
 
-const LanguageLine = ({resumeData, setResumeData, lang, index}) => {
+const LanguageLine = ({ lang, index }) => {
   const t = useTranslations();
+  const { languages, ...resumeData } = useResumeStore(
+    (state) => state.resumeData,
+  );
+  const setResumeData = useResumeStore((state) => state.setResumeData);
 
   return (
-    <div
-      className="flex gap-5 items-center"
-    >
+    <div className="flex gap-5 items-center">
       <input
         type="text"
         placeholder={t("languages.language")}
         name="language"
         className="w-full mb-0 other-input"
         value={lang}
-        onChange={(e) => handleLanguage(resumeData, setResumeData, e, index, "languages")}
+        onChange={(e) => {
+          languages[index] = e.target.value;
+          setResumeData({ ...resumeData, languages });
+        }}
       />
+
       <button
         type="button"
         onClick={() => {
-          removeLanguage(resumeData, setResumeData, index)
+          setResumeData({
+            ...resumeData,
+            languages: languages.filter((_, idx) => idx !== index),
+          });
         }}
         aria-label={t("common.remove")}
         className="p-2 text-white bg-fuchsia-700 rounded text-xl"
       >
-        <BsTrash3/>
+        <BsTrash3 />
       </button>
     </div>
   );

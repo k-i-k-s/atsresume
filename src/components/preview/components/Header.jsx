@@ -1,8 +1,11 @@
 import Image from "next/image";
 import ContactInfo from "../components/ContactInfo";
 import { MdPhone, MdEmail, MdLocationOn } from "react-icons/md";
+import useResumeStore from "../../../store/useResumeStore";
 
-const Header = ({ resumeData, icons }) => {
+const Header = ({ icons }) => {
+  const resumeData = useResumeStore((state) => state.resumeData);
+
   return (
     <div className="f-col items-center mb-1">
       {resumeData.profilePicture.length > 0 && (

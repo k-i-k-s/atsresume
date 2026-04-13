@@ -1,9 +1,9 @@
-import React, {useContext} from 'react';
-import {ResumeContext} from "../../../../builder";
+import React from 'react';
+import useResumeStore from '../../../../../store/useResumeStore';
 import SkillsGroup from "../components/SkillsGroup";
 
 const Skills = () => {
-  const {resumeData, setResumeData} = useContext(ResumeContext);
+  const resumeData = useResumeStore((state) => state.resumeData);
 
   return (
     <div>

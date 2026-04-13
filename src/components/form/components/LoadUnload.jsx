@@ -1,12 +1,13 @@
 "use client";
 
 import { FaCloudUploadAlt, FaCloudDownloadAlt } from "react-icons/fa";
-import React, { useContext } from "react";
-import {ResumeContext} from "../../builder";
+import React from "react";
+import useResumeStore from "../../../store/useResumeStore";
 import { useTranslations } from "../../../i18n/I18nProvider";
 
 const LoadUnload = () => {
-  const { resumeData, setResumeData } = useContext(ResumeContext);
+  const resumeData = useResumeStore((state) => state.resumeData);
+  const setResumeData = useResumeStore((state) => state.setResumeData);
   const t = useTranslations();
 
   // load backup resume data
@@ -23,7 +24,7 @@ const LoadUnload = () => {
   // download resume data
   const handleDownload = (data, filename, event) => {
     event.preventDefault();
-    const jsonData = JSON.stringify(data);
+    const jsonData = JSON.stringify(data, undefined, 2);
     const blob = new Blob([jsonData], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);

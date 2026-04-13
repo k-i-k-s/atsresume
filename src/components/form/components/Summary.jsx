@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useContext } from "react";
-import {ResumeContext} from "../../builder";
+import React from "react";
+import useResumeStore from "../../../store/useResumeStore";
 import { useTranslations } from "../../../i18n/I18nProvider";
 
 const Summary = () => {
-  const { resumeData, setResumeData, handleChange } = useContext(ResumeContext);
+  const resumeData = useResumeStore((state) => state.resumeData);
+  const setResumeData = useResumeStore((state) => state.setResumeData);
+  const handleChange = useResumeStore((state) => state.handleChange);
   const t = useTranslations();
 
   return (

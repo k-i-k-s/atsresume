@@ -1,11 +1,9 @@
-"use client";
-
-import React, {useContext} from 'react';
+import React, {useRef, useEffect} from 'react';
 import DateRange from "../../../../utility/DateRange";
 import Link from "next/link";
+import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
-import {ResumeContext} from "../../../../builder";
-import { useTranslations } from "../../../../../i18n/I18nProvider";
+import { useTranslations } from 'next-intl';
 
 const Droppable = dynamic(
   () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
@@ -16,10 +14,74 @@ const Draggable = dynamic(
   {ssr: false}
 );
 
-const Projects = () => {
-  const {resumeData} = useContext(ResumeContext);
-  const { t } = useTranslations();
-  
+// Individual achievement item with sync capability
+const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
+  const itemRef = useRef(null);
+
+  useEffect(() => {
+    if (itemRef.current && itemRef.current.innerHTML !== achievement) {
+      itemRef.current.innerHTML = achievement;
+    }
+  }, [achievement]);
+
+  const handleBlur = () => {
+    if (itemRef.current && onChange) {
+      onChange(itemRef.current.innerHTML);
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (onAddNew) {
+        onAddNew(index);
+      }
+    }
+  };
+
+  return (
+    <div
+      ref={itemRef}
+      contentEditable
+      suppressContentEditableWarning
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
+      dangerouslySetInnerHTML={{ __html: achievement }}
+    />
+  );
+};
+
+const Projects = ({ resumeData, onProjectChange }) => {
+  const t = useTranslations();
+
+  // Handler for project field changes
+  const handleProjectFieldChange = (index, fieldName, newValue) => {
+    if (onProjectChange) {
+      onProjectChange(index, fieldName, newValue);
+    }
+  };
+
+  // Handler for key achievements changes
+  const handleKeyAchievementsChange = (index, newAchievements) => {
+    if (onProjectChange) {
+      onProjectChange(index, "keyAchievements", newAchievements.join("\n"));
+    }
+  };
+
+  // Handler for adding a new achievement when pressing Enter on the last item
+  const handleAddNewAchievement = (projectIndex, insertIndex) => {
+    const project = resumeData.projects[projectIndex];
+    const currentAchievements = typeof project.keyAchievements === "string"
+      ? project.keyAchievements.split("\n")
+      : [];
+    const newAchievements = [
+      ...currentAchievements.slice(0, insertIndex + 1),
+      "",
+      ...currentAchievements.slice(insertIndex + 1)
+    ];
+    handleKeyAchievementsChange(projectIndex, newAchievements);
+  };
+
   return (
     <Droppable droppableId="projects" type="PROJECTS">
       {(provided) => (
@@ -31,90 +93,102 @@ const Projects = () => {
           >
             {t("preview.projects")}
           </h2>
-          {resumeData.projects.map((item, index) => (
-            <Draggable
-              key={`${item.name}-${index}`}
-              draggableId={`PROJECTS-${index}`}
-              index={index}
-            >
-              {(provided, snapshot) => (
-                <div
-                  ref={provided.innerRef}
-                  {...provided.draggableProps}
-                  {...provided.dragHandleProps}
-                  className={`mb-1 ${
-                    snapshot.isDragging &&
-                    "outline-dashed outline-2 outline-gray-400 bg-white"
-                  }`}
-                >
-                  <div className="flex flex-row justify-between space-y-1">
-                    <p className="content i-bold">{item.name}</p>
-                    <DateRange
-                      startYear={item.startYear}
-                      endYear={item.endYear}
-                      id={`projects-start-end-date`}
+          {resumeData.projects.map((item, index) => {
+            const currentAchievements = typeof item.keyAchievements === "string"
+              ? item.keyAchievements.split("\n")
+              : [];
+
+            return (
+              <Draggable
+                key={`${item.name}-${index}`}
+                draggableId={`PROJECTS-${index}`}
+                index={index}
+              >
+                {(provided, snapshot) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.draggableProps}
+                    {...provided.dragHandleProps}
+                    className={`mb-1 ${
+                      snapshot.isDragging &&
+                      "outline-dashed outline-2 outline-gray-400 bg-white"
+                    }`}
+                  >
+                    <div className="flex flex-row justify-between space-y-1">
+                      <p className="content i-bold">{item.name}</p>
+                      <DateRange
+                        startYear={item.startYear}
+                        endYear={item.endYear}
+                        id={`projects-start-end-date`}
+                      />
+                    </div>
+
+                    <Link
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="content"
+                    >
+                      {item.link}
+                    </Link>
+                    <HtmlContent
+                      value={item.description}
+                      onChange={(newValue) => handleProjectFieldChange(index, "description", newValue)}
+                      className="content"
+                      contentEditable={true}
                     />
-                  </div>
 
-                  <Link
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="content"
-                  >
-                    {item.link}
-                  </Link>
-                  <p className="content">{item.description}</p>
-
-                  <Droppable
-                    droppableId={`PROJECTS_KEY_ACHIEVEMENT-${index}`}
-                    type="PROJECTS_KEY_ACHIEVEMENT"
-                  >
-                    {(provided) => (
-                      <ul
-                        className="list-disc ul-padding content"
-                        {...provided.droppableProps}
-                        ref={provided.innerRef}
-                      >
-                        {typeof item.keyAchievements === "string" &&
-                          item.keyAchievements
-                            .split("\n")
-                            .map((achievement, subIndex) => (
-                              <Draggable
-                                key={`${item.name}-${index}-${subIndex}`}
-                                draggableId={`PROJECTS_KEY_ACHIEVEMENT-${index}-${subIndex}`}
-                                index={subIndex}
-                              >
-                                {(provided, snapshot) => (
-                                  <li
-                                    ref={provided.innerRef}
-                                    {...provided.draggableProps}
-                                    {...provided.dragHandleProps}
-                                    className={`
+                    <Droppable
+                      droppableId={`PROJECTS_KEY_ACHIEVEMENT-${index}`}
+                      type="PROJECTS_KEY_ACHIEVEMENT"
+                    >
+                      {(provided) => (
+                        <ul
+                          className="list-disc ul-padding content"
+                          {...provided.droppableProps}
+                          ref={provided.innerRef}
+                        >
+                          {currentAchievements.map((achievement, subIndex) => (
+                            <Draggable
+                              key={`${item.name}-${index}-${subIndex}`}
+                              draggableId={`PROJECTS_KEY_ACHIEVEMENT-${index}-${subIndex}`}
+                              index={subIndex}
+                            >
+                              {(provided, snapshot) => (
+                                <li
+                                  ref={provided.innerRef}
+                                  {...provided.draggableProps}
+                                  {...provided.dragHandleProps}
+                                  className={`
                                           hover:outline-dashed hover:outline-2 hover:outline-gray-400
                                           ${
                                       snapshot.isDragging &&
                                       "outline-dashed outline-2 outline-gray-400 bg-white"
                                     }`}
-                                  >
-                                    <div
-                                      dangerouslySetInnerHTML={{
-                                        __html: achievement,
-                                      }}
-                                      contentEditable
-                                    />
-                                  </li>
-                                )}
-                              </Draggable>
-                            ))}
-                        {provided.placeholder}
-                      </ul>
-                    )}
-                  </Droppable>
-                </div>
-              )}
-            </Draggable>
-          ))}
+                                >
+                                  <AchievementItem
+                                    achievement={achievement}
+                                    index={subIndex}
+                                    onChange={(newValue) => {
+                                      const newAchievements = [...currentAchievements];
+                                      newAchievements[subIndex] = newValue;
+                                      handleKeyAchievementsChange(index, newAchievements);
+                                    }}
+                                    onAddNew={(subIndex) => handleAddNewAchievement(index, subIndex)}
+                                  />
+                                </li>
+                              )}
+                            </Draggable>
+                          ))}
+                          {provided.placeholder}
+                        </ul>
+                      )}
+                    </Droppable>
+                  </div>
+                )}
+              </Draggable>
+            );
+          })}
           {provided.placeholder}
         </div>
       )}

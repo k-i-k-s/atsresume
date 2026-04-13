@@ -2,43 +2,54 @@
 
 import Skills from "../components/Skills";
 import DateRange from "../../utility/DateRange";
-import Language from "../components/Language";
-import Certification from "../components/Certification";
+import HtmlContent from "../components/ui/HtmlContent";
 import dynamic from "next/dynamic";
-import { useTranslations } from "../../../i18n/I18nProvider";
+import { useTranslations } from "next-intl";
+import useResumeStore from "../../../store/useResumeStore";
 
 const Droppable = dynamic(
   () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
-  { ssr: false }
+  { ssr: false },
 );
 const Draggable = dynamic(
   () => import("react-beautiful-dnd").then((mod) => mod.Draggable),
-  { ssr: false }
+  { ssr: false },
 );
 
-const LeftSide = ({ resumeData }) => {
+const LeftSide = () => {
   const t = useTranslations();
+  const { summary, education, skills, languages, certifications } =
+    useResumeStore((state) => state.resumeData);
+  const handleSummaryChange = useResumeStore((state) => state.handleSummaryChange);
 
   return (
     <div className="col-span-1 space-y-2">
-      {resumeData.summary.length > 0 && (
+      {summary.length > 0 && (
         <div className="mb-1">
-          <h2 className="section-title mb-1 border-b-2 border-gray-300">
+          <h3 className="section-title mb-1 border-b-2 border-gray-300">
             {t("preview.summary")}
-          </h2>
-          <p className="content break-words">{resumeData.summary}</p>
+          </h3>
+
+          <HtmlContent
+            value={summary}
+            onChange={handleSummaryChange}
+            className="content break-words"
+            contentEditable
+          />
         </div>
       )}
 
-      {resumeData.education.length > 0 && (
+      {education.length > 0 && (
         <div className="mb-1">
           <h2 className="section-title mb-1 border-b-2 border-gray-300">
             {t("preview.education")}
           </h2>
-          {resumeData.education.map((item, index) => (
+
+          {education.map((item, index) => (
             <div key={index} className="mb-1">
               <p className="content i-bold">{item.degree}</p>
               <p className="content">{item.school}</p>
+
               <DateRange
                 startYear={item.startYear}
                 endYear={item.endYear}
@@ -52,7 +63,7 @@ const LeftSide = ({ resumeData }) => {
       <Droppable droppableId="skills" type="SKILLS">
         {(provided) => (
           <div {...provided.droppableProps} ref={provided.innerRef}>
-            {resumeData.skills.map((skill, index) => (
+            {skills.map((skill, index) => (
               <Draggable
                 key={`SKILLS-${index}`}
                 draggableId={`SKILLS-${index}`}
@@ -73,16 +84,33 @@ const LeftSide = ({ resumeData }) => {
                 )}
               </Draggable>
             ))}
+
             {provided.placeholder}
           </div>
         )}
       </Droppable>
 
-      <Language title={t("preview.languages")} languages={resumeData.languages} />
-      <Certification
-        title={t("preview.certifications")}
-        certifications={resumeData.certifications}
-      />
+      <div>
+        <h3 className="section-title mb-1 border-b-2 border-gray-300">
+          {t("preview.languages")}
+        </h3>
+
+        <p className="sub-content">{languages.join(", ")}</p>
+      </div>
+
+      {certifications.length > 0 && (
+        <div>
+          <h3 className="section-title mb-1 border-b-2 border-gray-300">
+            {t("preview.certifications")}
+          </h3>
+
+          <ul className="sub-content list-disc ul-padding">
+            {certifications.map((certification, index) => (
+              <li key={index}>{certification}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

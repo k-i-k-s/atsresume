@@ -134,7 +134,8 @@
     "decreaseFontSize": "Decrease Font Size",
     "alignLeft": "Align Left",
     "alignCenter": "Align Center",
-    "alignRight": "Align Right"
+    "alignRight": "Align Right",
+    "alignJustify": "Justify"
   },
   "defaultResume": {
     "name": "MARCUS HALL",

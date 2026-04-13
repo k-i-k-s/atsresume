@@ -1,19 +1,21 @@
 "use client";
 
-import React, {useContext} from 'react';
+import React from 'react';
 import dynamic from "next/dynamic";
-import {ResumeContext} from "../../../../builder";
 import WorkExperience from "../components/WorkExperience";
-import { useTranslations } from "../../../../../i18n/I18nProvider";
+import { useTranslations } from 'next-intl';
 
 const Droppable = dynamic(
   () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
   {ssr: false}
 );
 
-const WorkExperiences = () => {
-  const {resumeData} = useContext(ResumeContext);
+const WorkExperiences = ({ resumeData, onWorkExperienceChange }) => {
   const t = useTranslations();
+
+  // Create a handler that wraps onWorkExperienceChange with index
+  const handleWorkExperienceFieldChange = (index, fieldName, newValue) =>
+    onWorkExperienceChange?.(index, fieldName, newValue);
 
   return (
     <Droppable droppableId="work-experience" type="WORK_EXPERIENCE">
@@ -30,6 +32,8 @@ const WorkExperiences = () => {
             <WorkExperience
               key={index}
               item={item}
+              index={index}
+              onFieldChange={handleWorkExperienceFieldChange}
             />
           ))}
           {provided.placeholder}

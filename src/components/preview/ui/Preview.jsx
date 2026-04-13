@@ -1,8 +1,7 @@
 /* eslint-disable react/jsx-no-undef */
 import {FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaTwitter, FaYoutube, FaTelegramPlane,} from "react-icons/fa";
 import {CgWebsite} from "react-icons/cg";
-import React, {useContext, useState} from "react";
-import {ResumeContext} from "../../builder";
+import React from "react";
 import dynamic from "next/dynamic";
 import ModalHighlightMenu from "../components/ModalHighlightMenu";
 import Header from "../components/Header";
@@ -20,7 +19,6 @@ const DragDropContext = dynamic(
 );
 
 const Preview = () => {
-  const {resumeData, setResumeData} = useContext(ResumeContext);
   const icons = [
     {name: "github", icon: <FaGithub/>},
     {name: "linkedin", icon: <FaLinkedin/>},
@@ -37,11 +35,18 @@ const Preview = () => {
       <A4PageWrapper>
         <ModalHighlightMenu/>
         <DragDropContext onDragEnd={onDragEndHandler}>
-          <Header resumeData={resumeData} icons={icons}/>
+          <Header icons={icons}/>
           <hr className="border-dashed my-2"/>
           <div className="grid grid-cols-3 gap-6">
-            <LeftSide resumeData={resumeData}/>
-            <RightSide resumeData={resumeData}/>
+            <LeftSide
+              onSummaryChange={handleSummaryChange}
+              onWorkExperienceChange={handleDeepChange("workExperience")}
+            />
+            <RightSide
+              resumeData={resumeData}
+              onWorkExperienceChange={handleDeepChange("workExperience")}
+              onProjectChange={handleDeepChange("projects")}
+            />
           </div>
         </DragDropContext>
       </A4PageWrapper>

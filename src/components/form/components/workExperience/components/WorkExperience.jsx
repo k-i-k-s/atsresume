@@ -1,23 +1,24 @@
 "use client";
 
-import React, {useContext} from 'react';
-import {handleWorkExperience} from "../units/handleWorkExperience";
-import {ResumeContext} from "../../../../builder";
-import {BsTrash3} from "react-icons/bs";
-import {removeWorkExperience} from "../units/removeResumeExperience";
+import React from "react";
+import useResumeStore from "../../../../../store/useResumeStore";
+import { BsTrash3 } from "react-icons/bs";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
-const WorkExperience = ({workExperience, index}) => {
-  const {resumeData, setResumeData,} = useContext(ResumeContext);
+const WorkExperience = ({ workExperience, index }) => {
+  const resumeData = useResumeStore((state) => state.resumeData);
+  const setResumeData = useResumeStore((state) => state.setResumeData);
   const t = useTranslations();
 
+  const handleWorkExperience = (resumeData, e, index) => {
+    const newWorkExperience = [...resumeData.workExperience];
+    newWorkExperience[index][e.target.name] = e.target.value;
+    setResumeData({ ...resumeData, workExperience: newWorkExperience });
+  };
+
   return (
-    <div
-      className="flex w-fill gap-5 items-top"
-    >
-      <div
-        className="flex-1"
-      >
+    <div className="flex w-fill gap-5 items-top">
+      <div className="flex-1">
         <input
           type="text"
           placeholder={t("workExperience.company")}
@@ -59,9 +60,7 @@ const WorkExperience = ({workExperience, index}) => {
             handleWorkExperience(resumeData, setResumeData, e, index)
           }
         />
-        <div
-          className={"w-fill flex-wrap-gap-2"}
-        >
+        <div className={"w-fill flex-wrap-gap-2"}>
           <input
             type="date"
             placeholder={t("workExperience.startYear")}
@@ -84,15 +83,19 @@ const WorkExperience = ({workExperience, index}) => {
           />
         </div>
       </div>
+
       <button
         type="button"
         onClick={() => {
-          removeWorkExperience(resumeData, setResumeData, index)
+          const newWorkExperience = [...resumeData.workExperience].filter(
+            (_, idx) => idx !== index,
+          );
+          setResumeData({ ...resumeData, workExperience: newWorkExperience });
         }}
         aria-label={t("common.remove")}
         className="p-2 h-fit text-white bg-fuchsia-700 rounded text-xl"
       >
-        <BsTrash3/>
+        <BsTrash3 />
       </button>
     </div>
   );

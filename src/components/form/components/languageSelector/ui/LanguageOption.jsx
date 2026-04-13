@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "../../../../../i18n/I18nProvider";
+import { useTranslations } from "next-intl"
 
 const LanguageOption = ({ value, emoji }) => {
   const t = useTranslations();
