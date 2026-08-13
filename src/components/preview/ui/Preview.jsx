@@ -9,6 +9,7 @@ import {
   FaTelegramPlane,
 } from "react-icons/fa";
 import { CgWebsite } from "react-icons/cg";
+import Image from "next/image";
 import React from "react";
 import dynamic from "next/dynamic";
 import ModalHighlightMenu from "../components/ModalHighlightMenu";
@@ -36,6 +37,8 @@ const Preview = () => {
     { name: "youtube", icon: <FaYoutube /> },
     { name: "telegram", icon: <FaTelegramPlane /> },
     { name: "website", icon: <CgWebsite /> },
+    { name: "malt", icon: <Image src="/assets/malt.png" alt="Malt" width={12} height={12} /> },
+    { name: "collective.work", icon: <Image src="/assets/collective.work.png" alt="Collective.work" width={12} height={12} /> },
   ];
 
   return (

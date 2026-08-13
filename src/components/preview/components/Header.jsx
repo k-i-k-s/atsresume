@@ -34,24 +34,24 @@ const Header = ({ icons }) => {
         addressicon={<MdLocationOn />}
       />
 
-      <div className="grid grid-cols-3 gap-1">
+      <div className="flex items-center justify-center gap-1">
         {resumeData.socialMedia.map((socialMedia, index) => {
           return (
             <a
-              href={`http://${socialMedia.link}`}
+              href={`https://${socialMedia.link}`}
               aria-label={socialMedia.socialMedia}
               key={index}
               title={socialMedia.socialMedia}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 social-media align-center justify-center "
+              className="inline-flex items-center gap-1 social-media align-center justify-center"
             >
               {icons.map((icon, index) => {
                 if (icon.name === socialMedia.socialMedia.toLowerCase()) {
-                  return <span key={index}>{icon.icon}</span>;
+                  return <span className="filter grayscale contrast-[3]" key={index}>{icon.icon}</span>;
                 }
               })}
-              {socialMedia.link}
+              {socialMedia.link.split('/').at(-1)}
             </a>
           );
         })}
