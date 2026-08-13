@@ -14,9 +14,11 @@ const Projects = () => {
   return (
     <div className="flex-col-gap-2">
       <h2 className="input-title">{t("projects.title")}</h2>
-      {resumeData.projects.map((project, index) => (
+
+      {resumeData?.projects.map((project, index) => (
         <Project key={index} project={project} index={index} />
       ))}
+
       <button
         type="button"
         onClick={() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useState, useEffect } from 'react';
 import Skills from "../components/Skills";
 import DateRange from "../../utility/DateRange";
 import HtmlContent from "../components/ui/HtmlContent";
@@ -8,12 +9,12 @@ import { useTranslations } from "next-intl";
 import useResumeStore from "../../../store/useResumeStore";
 
 const Droppable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
-  { ssr: false },
+  () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
+  { ssr: false, loading: () => <div /> }
 );
 const Draggable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Draggable),
-  { ssr: false },
+  () => import("@hello-pangea/dnd").then((mod) => mod.Draggable),
+  { ssr: false, loading: () => <div /> }
 );
 
 const LeftSide = () => {
@@ -60,7 +61,7 @@ const LeftSide = () => {
         </div>
       )}
 
-      <Droppable droppableId="skills" type="SKILLS">
+      <Droppable droppableId="skills" type="SKILLS" isDropDisabled={false}>
         {(provided) => (
           <div {...provided.droppableProps} ref={provided.innerRef}>
             {skills.map((skill, index) => (

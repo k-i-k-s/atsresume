@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import useResumeStore from '../../../../../store/useResumeStore';
 
 const Droppable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
+  () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
   {ssr: false}
 );
 
@@ -18,7 +18,7 @@ const WorkExperiences = () => {
   );
 
   return (
-    <Droppable droppableId="work-experience" type="WORK_EXPERIENCE">
+    <Droppable droppableId="work-experience" type="WORK_EXPERIENCE" isDropDisabled={false}>
       {(provided) => (
         <div {...provided.droppableProps} ref={provided.innerRef}>
           <h3

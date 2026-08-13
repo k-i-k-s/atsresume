@@ -6,7 +6,7 @@ import { BsTrash3 } from "react-icons/bs";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Project = ({ project, index }) => {
-  const { t } = useTranslations();
+  const t = useTranslations();
   const resumeData = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
 

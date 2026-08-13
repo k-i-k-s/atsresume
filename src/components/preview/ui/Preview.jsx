@@ -20,7 +20,7 @@ import { onDragEndHandler } from "../utils/onDrugEndHandler";
 
 const DragDropContext = dynamic(
   () =>
-    import("react-beautiful-dnd").then((mod) => {
+    import("@hello-pangea/dnd").then((mod) => {
       return mod.DragDropContext;
     }),
   { ssr: false },

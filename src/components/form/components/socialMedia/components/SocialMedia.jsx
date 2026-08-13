@@ -29,7 +29,7 @@ const SocialMediaComponent = ({ socialMedia, index }) => {
           className="w-full mb-0 other-input"
           value={socialMedia.socialMedia}
           onChange={(e) =>
-            handleSocialMedia(resumeData, setResumeData, e, index)
+            handleSocialMedia(e, index)
           }
         />
 
@@ -40,7 +40,7 @@ const SocialMediaComponent = ({ socialMedia, index }) => {
           className="w-full mb-0 other-input"
           value={socialMedia.link}
           onChange={(e) =>
-            handleSocialMedia(resumeData, setResumeData, e, index)
+            handleSocialMedia(e, index)
           }
         />
       </div>

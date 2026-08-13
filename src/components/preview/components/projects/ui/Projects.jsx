@@ -1,17 +1,19 @@
-import React, {useRef, useEffect} from 'react';
+"use client";
+
+import React, { useRef, useEffect } from "react";
 import DateRange from "../../../../utility/DateRange";
 import Link from "next/link";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
 const Droppable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
-  {ssr: false}
+  () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
+  { ssr: false, loading: () => <div /> },
 );
 const Draggable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Draggable),
-  {ssr: false}
+  () => import("@hello-pangea/dnd").then((mod) => mod.Draggable),
+  { ssr: false, loading: () => <div /> },
 );
 
 // Individual achievement item with sync capability
@@ -31,7 +33,7 @@ const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       e.preventDefault();
       if (onAddNew) {
         onAddNew(index);
@@ -51,9 +53,8 @@ const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
   );
 };
 
-const Projects = ({ resumeData, onProjectChange }) => {
+const Projects = ({ projects, onProjectChange }) => {
   const t = useTranslations();
-
   // Handler for project field changes
   const handleProjectFieldChange = (index, fieldName, newValue) => {
     if (onProjectChange) {
@@ -71,19 +72,20 @@ const Projects = ({ resumeData, onProjectChange }) => {
   // Handler for adding a new achievement when pressing Enter on the last item
   const handleAddNewAchievement = (projectIndex, insertIndex) => {
     const project = resumeData.projects[projectIndex];
-    const currentAchievements = typeof project.keyAchievements === "string"
-      ? project.keyAchievements.split("\n")
-      : [];
+    const currentAchievements =
+      typeof project.keyAchievements === "string"
+        ? project.keyAchievements.split("\n")
+        : [];
     const newAchievements = [
       ...currentAchievements.slice(0, insertIndex + 1),
       "",
-      ...currentAchievements.slice(insertIndex + 1)
+      ...currentAchievements.slice(insertIndex + 1),
     ];
     handleKeyAchievementsChange(projectIndex, newAchievements);
   };
 
   return (
-    <Droppable droppableId="projects" type="PROJECTS">
+    <Droppable droppableId="projects" type="PROJECTS" isDropDisabled={false}>
       {(provided) => (
         <div {...provided.droppableProps} ref={provided.innerRef}>
           <h2
@@ -93,16 +95,18 @@ const Projects = ({ resumeData, onProjectChange }) => {
           >
             {t("preview.projects")}
           </h2>
-          {resumeData.projects.map((item, index) => {
-            const currentAchievements = typeof item.keyAchievements === "string"
-              ? item.keyAchievements.split("\n")
-              : [];
+          {projects?.map((item, index) => {
+            const currentAchievements =
+              typeof item.keyAchievements === "string"
+                ? item.keyAchievements.split("\n")
+                : [];
 
             return (
               <Draggable
                 key={`${item.name}-${index}`}
                 draggableId={`PROJECTS-${index}`}
                 index={index}
+                isDragDisabled={false}
               >
                 {(provided, snapshot) => (
                   <div
@@ -133,7 +137,9 @@ const Projects = ({ resumeData, onProjectChange }) => {
                     </Link>
                     <HtmlContent
                       value={item.description}
-                      onChange={(newValue) => handleProjectFieldChange(index, "description", newValue)}
+                      onChange={(newValue) =>
+                        handleProjectFieldChange(index, "description", newValue)
+                      }
                       className="content"
                       contentEditable={true}
                     />
@@ -141,6 +147,7 @@ const Projects = ({ resumeData, onProjectChange }) => {
                     <Droppable
                       droppableId={`PROJECTS_KEY_ACHIEVEMENT-${index}`}
                       type="PROJECTS_KEY_ACHIEVEMENT"
+                      isDropDisabled={false}
                     >
                       {(provided) => (
                         <ul
@@ -153,6 +160,7 @@ const Projects = ({ resumeData, onProjectChange }) => {
                               key={`${item.name}-${index}-${subIndex}`}
                               draggableId={`PROJECTS_KEY_ACHIEVEMENT-${index}-${subIndex}`}
                               index={subIndex}
+                              isDragDisabled={false}
                             >
                               {(provided, snapshot) => (
                                 <li
@@ -162,19 +170,26 @@ const Projects = ({ resumeData, onProjectChange }) => {
                                   className={`
                                           hover:outline-dashed hover:outline-2 hover:outline-gray-400
                                           ${
-                                      snapshot.isDragging &&
-                                      "outline-dashed outline-2 outline-gray-400 bg-white"
-                                    }`}
+                                            snapshot.isDragging &&
+                                            "outline-dashed outline-2 outline-gray-400 bg-white"
+                                          }`}
                                 >
                                   <AchievementItem
                                     achievement={achievement}
                                     index={subIndex}
                                     onChange={(newValue) => {
-                                      const newAchievements = [...currentAchievements];
+                                      const newAchievements = [
+                                        ...currentAchievements,
+                                      ];
                                       newAchievements[subIndex] = newValue;
-                                      handleKeyAchievementsChange(index, newAchievements);
+                                      handleKeyAchievementsChange(
+                                        index,
+                                        newAchievements,
+                                      );
                                     }}
-                                    onAddNew={(subIndex) => handleAddNewAchievement(index, subIndex)}
+                                    onAddNew={(subIndex) =>
+                                      handleAddNewAchievement(index, subIndex)
+                                    }
                                   />
                                 </li>
                               )}

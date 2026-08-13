@@ -31,7 +31,7 @@ const SocialMedias = () => {
           setResumeData({
             ...resumeData,
             socialMedia: [
-              ...resumeData.socialMedia,
+              ...socialMedia,
               { socialMedia: "", link: "" },
             ],
           });

@@ -7,6 +7,17 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
 
+// Suppress hydration mismatch warnings on <html> tag (dev-mode instrumentation artifact)
+const HtmlWithWarningSuppression = ({children}) => {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const suppressHydrationWarning = true;
+  return (
+    <html lang="fr" suppressHydrationWarning={suppressHydrationWarning}>
+      {children}
+    </html>
+  );
+};
+
 export default async function LocaleLayout({
   children,
   params
@@ -30,12 +41,12 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
+    <HtmlWithWarningSuppression>
       <body>
         <NextIntlClientProvider messages={messages} locale={locale}>
           {children}
         </NextIntlClientProvider>
       </body>
-    </html>
+    </HtmlWithWarningSuppression>
   );
 }

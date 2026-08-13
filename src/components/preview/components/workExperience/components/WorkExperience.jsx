@@ -1,4 +1,6 @@
-import React, { useRef, useEffect } from "react";
+"use client";
+
+import React, { useRef, useEffect, useState } from 'react';
 import DateRange from "../../../../utility/DateRange";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
@@ -6,12 +8,12 @@ import useResumeStore from "../../../../../store/useResumeStore";
 import AchievementItem from "./AchievmentItem";
 
 const Droppable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
-  { ssr: false },
+  () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
+  { ssr: false, loading: () => <div /> }
 );
 const Draggable = dynamic(
-  () => import("react-beautiful-dnd").then((mod) => mod.Draggable),
-  { ssr: false },
+  () => import("@hello-pangea/dnd").then((mod) => mod.Draggable),
+  { ssr: false, loading: () => <div /> }
 );
 
 // Individual achievement item with sync capability
@@ -59,6 +61,7 @@ const WorkExperience = ({ item, index }) => {
       key={`${item.company}-${index}`}
       draggableId={`WORK_EXPERIENCE-${index}`}
       index={index}
+      isDragDisabled={false}
     >
       {(provided, snapshot) => (
         <div
@@ -107,6 +110,7 @@ const WorkExperience = ({ item, index }) => {
           <Droppable
             droppableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}`}
             type="WORK_EXPERIENCE_KEY_ACHIEVEMENT"
+            isDropDisabled={false}
           >
             {(provided) => {
               // Collect current achievements for sync
@@ -126,6 +130,7 @@ const WorkExperience = ({ item, index }) => {
                       key={`${item.company}-${index}-${subIndex}`}
                       draggableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}-${subIndex}`}
                       index={subIndex}
+                      isDragDisabled={false}
                     >
                       {(provided, snapshot) => (
                         <li
