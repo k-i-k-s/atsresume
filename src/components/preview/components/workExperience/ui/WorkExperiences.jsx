@@ -30,11 +30,15 @@ const WorkExperiences = () => {
           </h3>
 
           {workExperience.map((item, index) => (
-            <WorkExperience
-              key={index}
-              item={item}
-              index={index}
-            />
+            <React.Fragment key={index}>
+              {index > 0 && (
+                <div className="border-b border-gray-300 my-4" />
+              )}
+              <WorkExperience
+                item={item}
+                index={index}
+              />
+            </React.Fragment>
           ))}
           {provided.placeholder}
         </div>
