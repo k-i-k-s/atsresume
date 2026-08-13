@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState } from "react";
 import DateRange from "../../../../utility/DateRange";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
@@ -10,11 +10,11 @@ import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
-  { ssr: false, loading: () => <div /> }
+  { ssr: false, loading: () => <div /> },
 );
 const Draggable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Draggable),
-  { ssr: false, loading: () => <div /> }
+  { ssr: false, loading: () => <div /> },
 );
 
 // Individual achievement item with sync capability
@@ -56,6 +56,38 @@ const WorkExperience = ({ item, index }) => {
       ...currentAchievements.slice(removeIndex + 1),
     ];
     handleKeyAchievementsChange(newAchievements);
+  };
+
+  const handleResponsibilitiesChange = (newResponsibilities) =>
+    handleDeepChange("workExperience")(
+      index,
+      "responsibilities",
+      newResponsibilities.join("\n"),
+    );
+
+  const handleAddNewResponsibility = (insertIndex) => {
+    const currentResponsibilities =
+      typeof item.responsibilities === "string"
+        ? item.responsibilities.split("\n")
+        : [];
+    const newResponsibilities = [
+      ...currentResponsibilities.slice(0, insertIndex + 1),
+      "",
+      ...currentResponsibilities.slice(insertIndex + 1),
+    ];
+    handleResponsibilitiesChange(newResponsibilities);
+  };
+
+  const handleRemoveResponsibility = (removeIndex) => {
+    const currentResponsibilities =
+      typeof item.responsibilities === "string"
+        ? item.responsibilities.split("\n")
+        : [];
+    const newResponsibilities = [
+      ...currentResponsibilities.slice(0, removeIndex),
+      ...currentResponsibilities.slice(removeIndex + 1),
+    ];
+    handleResponsibilitiesChange(newResponsibilities);
   };
 
   return (
@@ -110,77 +142,133 @@ const WorkExperience = ({ item, index }) => {
           />
 
           <div>
-            <p className="font-bold text-sm mb-1">{t("workExperience.responsibilities")}</p>
-            <ul className="list-disc ul-padding content">
-              {(item.responsibilities || "").split("\n").filter((resp) => resp).map((resp, i) => (
-                <li key={i}>{resp}</li>
-              ))}
-            </ul>
+            <p className="font-bold text-sm mb-1">
+              {t("workExperience.responsibilities")}
+            </p>
+            <Droppable
+              droppableId={`WORK_EXPERIENCE_RESPONSIBILITY-${index}`}
+              type="WORK_EXPERIENCE_RESPONSIBILITY"
+              isDropDisabled={false}
+            >
+              {(provided) => {
+                const currentResponsibilities =
+                  typeof item.responsibilities === "string"
+                    ? item.responsibilities.split("\n")
+                    : [""];
+
+                return (
+                  <ul
+                    className="list-disc ul-padding content"
+                    {...provided.droppableProps}
+                    ref={provided.innerRef}
+                  >
+                    {currentResponsibilities.map((responsibility, subIndex) => (
+                      <Draggable
+                        key={`${item.company}-${index}-${subIndex}`}
+                        draggableId={`WORK_EXPERIENCE_RESPONSIBILITY-${index}-${subIndex}`}
+                        index={subIndex}
+                        isDragDisabled={false}
+                      >
+                        {(provided, snapshot) => (
+                          <li
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                            className={`
+                                hover:outline-dashed hover:outline-2 hover:outline-gray-400
+                                ${snapshot.isDragging && "outline-dashed outline-2 outline-gray-400 bg-white"}`}
+                          >
+                            <AchievementItem
+                              achievement={responsibility}
+                              index={subIndex}
+                              onChange={(newValue) => {
+                                const newResponsibilities = [
+                                  ...currentResponsibilities,
+                                ];
+                                newResponsibilities[subIndex] = newValue;
+                                handleResponsibilitiesChange(
+                                  newResponsibilities,
+                                );
+                              }}
+                              onAddNew={handleAddNewResponsibility}
+                              onRemove={handleRemoveResponsibility}
+                            />
+                          </li>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </ul>
+                );
+              }}
+            </Droppable>
           </div>
 
-          {item.keyAchievements && (
-            <div>
-              <p className="font-bold text-sm mb-1">{t("workExperience.keyAchievements")}</p>
-              <Droppable
-                droppableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}`}
-                type="WORK_EXPERIENCE_KEY_ACHIEVEMENT"
-                isDropDisabled={false}
-              >
-                {(provided) => {
-                  // Collect current achievements for sync
-                  const currentAchievements =
-                    typeof item.keyAchievements === "string"
-                      ? item.keyAchievements.split("\n")
-                      : [];
+          <div>
+            <p className="font-bold text-sm mb-1">
+              {t("workExperience.keyAchievements")}
+            </p>
+            <Droppable
+              droppableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}`}
+              type="WORK_EXPERIENCE_KEY_ACHIEVEMENT"
+              isDropDisabled={false}
+            >
+              {(provided) => {
+                // Collect current achievements for sync
+                const currentAchievements =
+                  typeof item.keyAchievements === "string"
+                    ? item.keyAchievements.split("\n")
+                    : [""];
 
-                  return (
-                    <ul
-                  className="list-disc ul-padding content"
-                  {...provided.droppableProps}
-                  ref={provided.innerRef}
-                >
-                  {currentAchievements.map((achievement, subIndex) => (
-                    <Draggable
-                      key={`${item.company}-${index}-${subIndex}`}
-                      draggableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}-${subIndex}`}
-                      index={subIndex}
-                      isDragDisabled={false}
-                    >
-                      {(provided, snapshot) => (
-                        <li
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                          className={`
+                return (
+                  <ul
+                    className="list-disc ul-padding content"
+                    {...provided.droppableProps}
+                    ref={provided.innerRef}
+                  >
+                    {currentAchievements.map((achievement, subIndex) => (
+                      <Draggable
+                        key={`${item.company}-${index}-${subIndex}`}
+                        draggableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}-${subIndex}`}
+                        index={subIndex}
+                        isDragDisabled={false}
+                      >
+                        {(provided, snapshot) => (
+                          <li
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                            className={`
                                         hover:outline-dashed hover:outline-2 hover:outline-gray-400
                                         ${
                                           snapshot.isDragging &&
                                           "outline-dashed outline-2 outline-gray-400 bg-white"
                                         }`}
-                        >
-                          <AchievementItem
-                            achievement={achievement}
-                            index={subIndex}
-                            onChange={(newValue) => {
-                              // Create new array with updated value
-                              const newAchievements = [...currentAchievements];
-                              newAchievements[subIndex] = newValue;
-                              handleKeyAchievementsChange(newAchievements);
-                            }}
-                            onAddNew={handleAddNewAchievement}
-                            onRemove={handleRemoveAchievement}
-                          />
-                        </li>
-                      )}
-                    </Draggable>
-                  ))}
-                  {provided.placeholder}
-                </ul>
-              );
-            }}
-          </Droppable>
-            </div>
-          )}
+                          >
+                            <AchievementItem
+                              achievement={achievement}
+                              index={subIndex}
+                              onChange={(newValue) => {
+                                // Create new array with updated value
+                                const newAchievements = [
+                                  ...currentAchievements,
+                                ];
+                                newAchievements[subIndex] = newValue;
+                                handleKeyAchievementsChange(newAchievements);
+                              }}
+                              onAddNew={handleAddNewAchievement}
+                              onRemove={handleRemoveAchievement}
+                            />
+                          </li>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </ul>
+                );
+              }}
+            </Droppable>
+          </div>
         </div>
       )}
     </Draggable>
