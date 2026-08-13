@@ -20,9 +20,9 @@ const useResumeStore = create((set, get) => ({
     if (file instanceof Blob) {
       const reader = new FileReader();
       reader.onload = (event) => {
-        const updatedData = { 
-          ...get().resumeData, 
-          profilePicture: event.target.result 
+        const updatedData = {
+          ...get().resumeData,
+          profilePicture: event.target.result
         };
         localStorage.setItem('atsresume-data', JSON.stringify(updatedData));
         set({ resumeData: updatedData });
@@ -32,9 +32,9 @@ const useResumeStore = create((set, get) => ({
   },
 
   handleChange: (e) => {
-    const updatedData = { 
-      ...get().resumeData, 
-      [e.target.name]: e.target.value 
+    const updatedData = {
+      ...get().resumeData,
+      [e.target.name]: e.target.value
     };
     localStorage.setItem('atsresume-data', JSON.stringify(updatedData));
     set({ resumeData: updatedData });
@@ -45,7 +45,9 @@ const useResumeStore = create((set, get) => ({
     const stored = localStorage.getItem('atsresume-data');
     if (stored) {
       try {
-        set({ resumeData: JSON.parse(stored) });
+        const resumeData = JSON.parse(stored)
+        set({ resumeData });
+        console.log(resumeData)
       } catch (e) {
         console.error('Failed to parse stored resume data', e);
       }

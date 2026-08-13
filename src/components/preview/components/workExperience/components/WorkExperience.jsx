@@ -6,6 +6,7 @@ import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
 import useResumeStore from "../../../../../store/useResumeStore";
 import AchievementItem from "./AchievmentItem";
+import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
@@ -18,6 +19,7 @@ const Draggable = dynamic(
 
 // Individual achievement item with sync capability
 const WorkExperience = ({ item, index }) => {
+  const t = useTranslations();
   const handleDeepChange = useResumeStore((state) => state.handleDeepChange);
 
   const handleSimpleChange = (prop, newValue) =>
@@ -107,20 +109,32 @@ const WorkExperience = ({ item, index }) => {
             suppressContentEditableWarning
           />
 
-          <Droppable
-            droppableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}`}
-            type="WORK_EXPERIENCE_KEY_ACHIEVEMENT"
-            isDropDisabled={false}
-          >
-            {(provided) => {
-              // Collect current achievements for sync
-              const currentAchievements =
-                typeof item.keyAchievements === "string"
-                  ? item.keyAchievements.split("\n")
-                  : [];
+          <div>
+            <p className="font-bold text-sm mb-1">{t("workExperience.responsibilities")}</p>
+            <ul className="list-disc ul-padding content">
+              {(item.responsibilities || "").split("\n").filter((resp) => resp).map((resp, i) => (
+                <li key={i}>{resp}</li>
+              ))}
+            </ul>
+          </div>
 
-              return (
-                <ul
+          {item.keyAchievements && (
+            <div>
+              <p className="font-bold text-sm mb-1">{t("workExperience.keyAchievements")}</p>
+              <Droppable
+                droppableId={`WORK_EXPERIENCE_KEY_ACHIEVEMENT-${index}`}
+                type="WORK_EXPERIENCE_KEY_ACHIEVEMENT"
+                isDropDisabled={false}
+              >
+                {(provided) => {
+                  // Collect current achievements for sync
+                  const currentAchievements =
+                    typeof item.keyAchievements === "string"
+                      ? item.keyAchievements.split("\n")
+                      : [];
+
+                  return (
+                    <ul
                   className="list-disc ul-padding content"
                   {...provided.droppableProps}
                   ref={provided.innerRef}
@@ -165,6 +179,8 @@ const WorkExperience = ({ item, index }) => {
               );
             }}
           </Droppable>
+            </div>
+          )}
         </div>
       )}
     </Draggable>

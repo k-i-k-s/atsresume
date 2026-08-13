@@ -52,6 +52,16 @@ const WorkExperience = ({ workExperience, index }) => {
         />
         <textarea
           type="text"
+          placeholder={t("workExperience.responsibilities")}
+          name="responsibilities"
+          className="w-full other-input h-40"
+          value={workExperience.responsibilities}
+          onChange={(e) =>
+            handleWorkExperience(resumeData, setResumeData, e, index)
+          }
+        />
+        <textarea
+          type="text"
           placeholder={t("workExperience.keyAchievements")}
           name="keyAchievements"
           className="w-full other-input h-40"
