@@ -2,6 +2,8 @@ import React, { useRef, useEffect } from "react";
 import DateRange from "../../../../utility/DateRange";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
+import useResumeStore from "../../../../../store/useResumeStore";
+import AchievementItem from "./AchievmentItem";
 
 const Droppable = dynamic(
   () => import("react-beautiful-dnd").then((mod) => mod.Droppable),
@@ -13,63 +15,19 @@ const Draggable = dynamic(
 );
 
 // Individual achievement item with sync capability
-const AchievementItem = ({
-  achievement,
-  index,
-  onChange,
-  onAddNew,
-  onRemove,
-}) => {
-  const itemRef = useRef(null);
+const WorkExperience = ({ item, index }) => {
+  const handleDeepChange = useResumeStore((state) => state.handleDeepChange);
 
-  useEffect(() => {
-    if (itemRef.current && itemRef.current.innerHTML !== achievement) {
-      itemRef.current.innerHTML = achievement;
-    }
-  }, [achievement]);
-
-  const save = () => {
-    if (itemRef.current && onChange) {
-      onChange(itemRef.current.innerHTML.replace("<br>", ""));
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    console.log(e.key, itemRef.current);
-    if (e.key === "Enter") {
-      e.preventDefault();
-      if (onAddNew) {
-        save();
-        onAddNew(index);
-      }
-    }
-
-    if (e.key === "Backspace" && itemRef.current.innerHTML === "") {
-      console.log("backspace");
-      save();
-      onRemove(index);
-    }
-  };
-
-  return (
-    <div
-      ref={itemRef}
-      contentEditable
-      suppressContentEditableWarning
-      onBlur={save}
-      onKeyDown={handleKeyDown}
-      dangerouslySetInnerHTML={{ __html: achievement }}
-    />
-  );
-};
-
-const WorkExperience = ({ item, index, onFieldChange }) => {
   const handleSimpleChange = (prop, newValue) =>
-    onFieldChange?.(index, prop, newValue);
+    handleDeepChange("workExperience")(index, prop, newValue);
 
   const handleKeyAchievementsChange = (newAchievements) =>
     // Join with newlines to preserve original format
-    onFieldChange?.(index, "keyAchievements", newAchievements.join("\n"));
+    handleDeepChange("workExperience")(
+      index,
+      "keyAchievements",
+      newAchievements.join("\n"),
+    );
 
   const handleAddNewAchievement = (insertIndex) => {
     const currentAchievements =
@@ -117,6 +75,7 @@ const WorkExperience = ({ item, index, onFieldChange }) => {
               className="content i-bold"
               onBlur={(e) => handleSimpleChange("company", e.target.innerText)}
               contentEditable
+              suppressContentEditableWarning
             >
               {item.company}
             </p>
@@ -132,6 +91,7 @@ const WorkExperience = ({ item, index, onFieldChange }) => {
             className="content"
             onBlur={(e) => handleSimpleChange("position", e.target.innerText)}
             contentEditable
+            suppressContentEditableWarning
           >
             {item.position}
           </p>
@@ -141,6 +101,7 @@ const WorkExperience = ({ item, index, onFieldChange }) => {
             onChange={(v) => handleSimpleChange("description", v)}
             className="content hyphens-auto"
             contentEditable
+            suppressContentEditableWarning
           />
 
           <Droppable

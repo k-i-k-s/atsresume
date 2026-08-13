@@ -1,18 +1,16 @@
 import WorkExperiences from "./workExperience/ui/WorkExperiences";
 import Projects from "./projects/ui/Projects";
+import useResumeStore from "../../../store/useResumeStore";
 
-const RightSide = ({resumeData, onWorkExperienceChange, onProjectChange}) => {
+const RightSide = () => {
+  const { workExperience, projects } = useResumeStore(
+    (state) => state.resumeData,
+  );
+
   return (
     <div className="col-span-2 space-y-2">
-      {resumeData.workExperience.length > 0 && (
-        <WorkExperiences 
-          resumeData={resumeData} 
-          onWorkExperienceChange={onWorkExperienceChange} 
-        />
-      )}
-      {resumeData.projects.length > 0 && (
-        <Projects resumeData={resumeData} onProjectChange={onProjectChange} />
-      )}
+      {workExperience.length > 0 && <WorkExperiences />}
+      {projects.length > 0 && <Projects />}
     </div>
   );
 };
