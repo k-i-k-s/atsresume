@@ -69,6 +69,7 @@
     "description": "Description",
     "responsibilities": "Responsabilités",
     "keyAchievements": "Réalisations clés",
+    "technicalContext": "Contexte technique",
     "startYear": "Année de début",
     "endYear": "Année de fin"
   },
@@ -161,6 +162,7 @@
         "description": "Torph TTC est une entreprise mondiale de logiciels qui offre des outils et composants de développement d'interfaces utilisateur pour une gamme d'applications pour développeurs sur toutes les plateformes.",
         "keyAchievements": "Créé et maintenu 10 applications web pour de nombreux clients nationaux et internationaux.\nAssuré que les interfaces utilisateur et l'expérience utilisateur des applications logicielles développées par l'équipe répondent aux attentes d'au moins 80% des utilisateurs.\nCréé et analysé 500 cas de test unitaires.\nDéveloppé des scripts Python pour automatiser le processus de réduction du bruit des images, ce qui a permis d'améliorer le temps d'analyse de recherche de 40%.\nÉtabli et dirigé une équipe de 10 personnes; couvrant tous les rôles clés aux premiers stades.",
         "responsibilities": "Responsable pour le développement des interfaces utilisateur en utilisant React et TypeScript.\nCollaboré avec les chefs de produit pour définir les exigences des fonctionnalités.\nParticipé à les revues de code et ai mentoré les développeurs juniors.",
+        "skills": "React, Node.js, TypeScript",
         "startYear": "2023-02-16",
         "endYear": "2025-08-21"
       },
@@ -170,6 +172,7 @@
         "description": "Reilty Group est un leader de l'industrie des logiciels et solutions de jeux d'argent en ligne.",
         "keyAchievements": "Augmenté de 35% la portée des utilisateurs vers la plateforme, grâce à l'installation de la plateforme web sur les appareils mobiles.\nLivré 30 solutions web.\nRemplacé 1 développeur web à temps plein par un emploi à temps partiel avec un gain de productivité de plus de 60% mesuré par les heures de travail.\nTravaillé avec plus de 4 équipes différentes à différents moments et fourni des solutions de bout en bout pour les clients.",
         "responsibilities": "Géré l'architecture frontend de la plateforme de jeux d'argent.\nOptimisé les performances du site web et les normes d'accessibilité.\nCoordonné avec les développeurs backend pour intégrer les API.",
+        "skills": "JavaScript, HTML/CSS, Responsive Design",
         "startYear": "2021-02-16",
         "endYear": "2023-02-15"
       },
@@ -180,6 +183,7 @@
         "keyAchievements": "Développé plusieurs systèmes d'automatisation - économisé plus de 50 000 $ par an.\nA rejoint l'équipe comme 10e employé en tant que développeur travaillant directement avec les plus gros clients.\nImpliqué dans le codage selon les exigences, livré bien avant le temps ce qui a économisé 20% du coût du projet.\nRéduit la taille de la base de données de près de 50% et amélioré ses performances de 20%.\nTemps de livraison des marchandises réduit de 50%.",
         "responsibilities": "A construit des outils d'automatisation pour la gestion logistique.\nA maintenu et mis à jour la base de code Python.\nA fourni le support technique pour les applications destinées aux clients.",
         "startYear": "2020-05-02",
+        "skills": "Python, Django, REST APIs",
         "endYear": "2021-02-16"
       }
     ],

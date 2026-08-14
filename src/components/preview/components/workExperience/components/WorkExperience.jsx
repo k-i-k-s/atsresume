@@ -269,6 +269,19 @@ const WorkExperience = ({ item, index }) => {
               }}
             </Droppable>
           </div>
+        <div>
+          <p className="font-bold text-sm mb-1">
+            {t("workExperience.technicalContext")}
+          </p>
+          <div
+            className="content hyphens-auto"
+            contentEditable
+            suppressContentEditableWarning
+            onBlur={(e) => handleSimpleChange("skills", e.target.innerText)}
+          >
+            {item.skills}
+          </div>
+        </div>
         </div>
       )}
     </Draggable>
