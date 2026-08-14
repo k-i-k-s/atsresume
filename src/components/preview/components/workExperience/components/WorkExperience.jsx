@@ -132,6 +132,7 @@ const WorkExperience = ({ item, index }) => {
           >
             {item.position}
           </p>
+        <div className="border-b border-gray-300 my-2" />
 
           <HtmlContent
             value={item.description}

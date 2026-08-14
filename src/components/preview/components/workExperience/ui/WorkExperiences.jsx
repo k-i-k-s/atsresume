@@ -32,7 +32,7 @@ const WorkExperiences = () => {
           {workExperience.map((item, index) => (
             <React.Fragment key={index}>
               {index > 0 && (
-                <div className="border-b border-gray-300 my-4" />
+                <div className="border-b-2 border-gray-300 my-4" />
               )}
               <WorkExperience
                 item={item}
