@@ -6,6 +6,7 @@ import Link from "next/link";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import useResumeStore from "../../../../../store/useResumeStore";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
@@ -53,8 +54,10 @@ const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
   );
 };
 
-const Projects = ({ projects, onProjectChange }) => {
+const Projects = ({ onProjectChange }) => {
   const t = useTranslations();
+  const { projects } = useResumeStore((state) => state.resumeData);
+
   // Handler for project field changes
   const handleProjectFieldChange = (index, fieldName, newValue) => {
     if (onProjectChange) {
