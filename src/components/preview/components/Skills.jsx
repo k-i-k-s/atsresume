@@ -7,8 +7,8 @@ const Skills = ({ title, skills }) => {
 
   const handleTitleChange = (e) => {
     const newSkills = [...resumeData.skills];
-    newSkills.find((skillType) => skillType.title === title).title =
-      e.target.innerText;
+    const st = newSkills.find((s) => s.title === title);
+    st.title = e.target.innerText;
     setResumeData({ ...resumeData, skills: newSkills });
   };
 

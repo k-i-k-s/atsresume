@@ -19,7 +19,7 @@ const LanguageSelector = () => {
   };
 
   return (
-    <div className="flex flex-wrap gap-4 mb-2 justify-center items-center">
+    <div className="flex flex-col gap-1 mb-4 justify-center items-center">
       <div className="inline-flex flex-row items-center gap-2">
         <LanguageSelect value={locale} onChange={handleLanguageChange}>
           {locales.map((loc) => (
@@ -29,7 +29,7 @@ const LanguageSelector = () => {
       </div>
 
       {/* Display a message to warn that changing locale will replace resume data */}
-      <p className="sub-content max-w-48 text-fuchsia-300 text-center">{t("warning")}</p>
+      <p className="sub-content max-w-48 text-center opacity-75" style={{color:'var(--input-title-color)'}}>{t("warning")}</p>
     </div>
   );
 };

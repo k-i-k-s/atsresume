@@ -10,11 +10,14 @@ const SkillsGroup = ({ title }) => {
   const t = useTranslations();
   const { skills } = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
-  const skillType = skills.find((skillType) => skillType.title === title);
+  const brandContrast = useResumeStore((s) => s.brandContrast);
+
+  const skillType = skills.find((s) => s.title === title);
 
   if (!skillType || !skillType.skills) {
     return null;
   }
+
 
   return (
     <div className="flex-col-gap-2">
@@ -42,7 +45,8 @@ const SkillsGroup = ({ title }) => {
           });
         }}
         aria-label={t("common.add")}
-        className="p-2 w-[37px] text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 w-[37px] bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <MdAddCircle />
       </button>

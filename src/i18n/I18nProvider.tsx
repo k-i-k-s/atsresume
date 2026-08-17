@@ -23,11 +23,11 @@ export const I18nContext = createContext<I18nContextType>({
   mounted: false,
 });
 
-export function I18nProvider({ children, messages, locale }) {
+export function I18nProvider({ children, messages, locale }: { children: React.ReactNode; messages: Record<string, unknown>; locale: string }) {
   const [mounted, setMounted] = useState(false);
   const [storedLocale, setStoredLocale] = useState(locale);
 
-  const setLocale = useCallback((newLocale) => {
+  const setLocale = useCallback((newLocale: string) => {
     // Avoid server component window issues
     if (typeof window !== "undefined") {
       localStorage.setItem(LOCALE_STORAGE_KEY, newLocale);
@@ -83,7 +83,7 @@ function Loader() {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white z-[9999]">
       <div className="flex flex-col items-center gap-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-fuchsia-600 border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4" style={{ borderColor: 'var(--brand)', borderTopColor: 'transparent' }} />
       </div>
     </div>
   );

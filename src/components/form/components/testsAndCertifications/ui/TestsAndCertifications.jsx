@@ -10,7 +10,7 @@ const TestsAndCertifications = () => {
   const t = useTranslations();
   const { certifications, ...resumeData } = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
-
+const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
     <div className="flex-col-gap-2">
       <h3 className="input-title">{t("testsAndCertifications.title")}</h3>
@@ -32,7 +32,8 @@ const TestsAndCertifications = () => {
           });
         }}
         aria-label={t("common.add")}
-        className="p-2 w-[37px] text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 w-[37px] bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <MdAddCircle />
       </button>

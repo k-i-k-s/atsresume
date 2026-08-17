@@ -9,7 +9,7 @@ const WorkExperience = ({ workExperience, index }) => {
   const resumeData = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
   const t = useTranslations();
-
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   const handleWorkExperience = (resumeData, e, index) => {
     const newWorkExperience = [...resumeData.workExperience];
     newWorkExperience[index][e.target.name] = e.target.value;
@@ -103,7 +103,8 @@ const WorkExperience = ({ workExperience, index }) => {
           setResumeData({ ...resumeData, workExperience: newWorkExperience });
         }}
         aria-label={t("common.remove")}
-        className="p-2 h-fit text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 h-fit bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

@@ -1,10 +1,14 @@
 import { create } from 'zustand';
 import { getDefaultResumeData } from '../components/utility/DefaultResumeData';
+import { getContrastColor } from '../utils/getContrastColor';
+
 
 const useResumeStore = create((set, get) => ({
   // State
   resumeData: getDefaultResumeData(),
   formClose: false,
+  brandColor: '#000', // default brand color in hex
+  brandContrast: '#fff', // computed contrast text color for brand backgrounds
 
   // Basic setters
   setResumeData: (data) => {
@@ -13,6 +17,12 @@ const useResumeStore = create((set, get) => ({
   },
 
   setFormClose: (value) => set({ formClose: value }),
+
+  setBrandColor: (color) => {
+    localStorage.setItem('atsresume-brand-color', color);
+    const contrast = getContrastColor(color);
+    set({ brandColor: color, brandContrast: contrast });
+  },
 
   // Complex actions
   handleProfilePicture: (e) => {
@@ -77,4 +87,9 @@ const useResumeStore = create((set, get) => ({
   },
 }));
 
+// Initialize brand color from localStorage (separate key to avoid collision)
+const storedBrandColor = typeof window !== 'undefined' ? localStorage.getItem('atsresume-brand-color') : null;
+if (storedBrandColor) {
+  useResumeStore.setState({ brandColor: storedBrandColor, brandContrast: getContrastColor(storedBrandColor) });
+}
 export default useResumeStore;

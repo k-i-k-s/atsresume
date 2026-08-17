@@ -39,7 +39,7 @@ export default function Hero() {
                     <div className="flex flex-col justify-center items-center h-full text-center">
                         <h1 className="text-6xl font-bold text-gray-800 mb-2">
                             {t("hero.title")} <br />
-                            <span className="text-fuchsia-700">
+                            <span className="text-[var(--brand)]">
                                 <Typewriter
                                     words={[
                                         t("hero.titleHighlight.optimized"),
@@ -60,7 +60,7 @@ export default function Hero() {
                         <p className="text-gray-600 mb-4">
                             {t("hero.subtitle")}
                         </p>
-                        <Link href="/builder" className="inline-block bg-fuchsia-700 text-fuchsia-600 px-6 py-3 rounded-lg font-bold text-lg hover:bg-fuchsia-600 transition duration-200 hover:-translate-y-1 transform hover:shadow-lg">
+                        <Link href="/builder" className="inline-block rounded-lg px-6 py-3 font-bold text-lg transition duration-200 hover:-translate-y-1 transform hover:shadow-lg" style={{ backgroundColor: 'var(--brand)', color: 'var(--brand-text)' }}>
                             {t("hero.cta")}
                         </Link>
                     </div>
@@ -82,7 +82,7 @@ const About = () => {
                         {t("about.features")}
                     </h1>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <GrOptimize className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">
@@ -93,7 +93,7 @@ const About = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <GrFingerPrint className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">
@@ -104,7 +104,7 @@ const About = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <MdMoneyOff className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">
@@ -115,7 +115,7 @@ const About = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <DiResponsive className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">
@@ -126,7 +126,7 @@ const About = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <FcDataBackup className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">
@@ -137,7 +137,7 @@ const About = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="flex bg-fuchsia-600 rounded-lg shadow-lg p-4">
+                        <div className="flex rounded-lg shadow-lg p-4" style={{ backgroundColor: 'var(--brand)' }}>
                             <FcUpload className="text-8xl text-gray-800 mr-4" />
                             <div className="flex flex-col gap-2">
                                 <h1 className="text-2xl font-bold text-gray-800">

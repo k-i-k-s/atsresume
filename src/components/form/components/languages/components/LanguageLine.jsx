@@ -10,7 +10,7 @@ const LanguageLine = ({ lang, index }) => {
   const { languages, ...resumeData } = useResumeStore(
     (state) => state.resumeData,
   );
-  const setResumeData = useResumeStore((state) => state.setResumeData);
+  const brandContrast = useResumeStore((s) => s.brandContrast);
 
   return (
     <div className="flex gap-5 items-center">
@@ -35,7 +35,8 @@ const LanguageLine = ({ lang, index }) => {
           });
         }}
         aria-label={t("common.remove")}
-        className="p-2 text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

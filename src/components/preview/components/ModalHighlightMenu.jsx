@@ -37,8 +37,8 @@ const ModalHighlightMenu = () => {
   return (
     <HighlightMenu
       styles={{
-        borderColor: "#C026D3",
-        backgroundColor: "#C026D3",
+        borderColor: 'var(--brand)',
+        backgroundColor: 'var(--brand)',
         boxShadow: "0px 5px 5px 0px rgba(0, 0, 0, 0.15)",
         zIndex: 10,
         borderRadius: "5px",

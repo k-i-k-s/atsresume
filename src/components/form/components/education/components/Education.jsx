@@ -7,7 +7,7 @@ import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Education = ({ education, index }) => {
   const t = useTranslations();
-  const resumeData = useResumeStore((state) => state.resumeData);
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   const setResumeData = useResumeStore((state) => state.setResumeData);
 
   const handleEducation = (e, index) => {
@@ -68,7 +68,8 @@ const Education = ({ education, index }) => {
           setResumeData({ ...resumeData, education: newEducation });
         }}
         aria-label={t("common.remove")}
-        className="p-2 h-fit text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 h-fit bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

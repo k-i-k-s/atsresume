@@ -9,7 +9,7 @@ const SkillLine = ({ skill, title, index }) => {
   const resumeData = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
   const t = useTranslations();
-
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
     <div className="flex gap-5 items-center">
       <input
@@ -19,10 +19,9 @@ const SkillLine = ({ skill, title, index }) => {
         className="w-full mb-0 other-input"
         value={skill}
         onChange={(e) => {
-          const newSkills = [
-            ...resumeData.skills.find((skillType) => skillType.title === title)
-              .skills,
-          ];
+          const currentSkillType = resumeData.skills.find((s) => s.title === title);
+          const newSkills = [...(currentSkillType?.skills ?? [])];
+
 
           newSkills[index] = e.target.value;
 
@@ -38,13 +37,12 @@ const SkillLine = ({ skill, title, index }) => {
         type="button"
         onClick={() => {
           setResumeData((prevData) => {
-            const skillType = prevData.skills.find(
-              (skillType) => skillType.title === title,
-            );
+            const st = prevData.skills.find((s) => s.title === title);
 
-            if (!skillType) return prevData;
+            if (!st) return prevData;
 
-            const newSkills = [...skillType.skills].filter(
+            const newSkills = [...st.skills].filter(
+
               (_, idx) => idx !== index,
             );
 
@@ -59,7 +57,8 @@ const SkillLine = ({ skill, title, index }) => {
           });
         }}
         aria-label={t("common.remove")}
-        className="p-2 text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

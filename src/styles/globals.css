@@ -17,11 +17,11 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        @apply bg-fuchsia-600;
+        @apply bg-[var(--brand)];
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        @apply bg-fuchsia-700;
+        @apply bg-[var(--brand-dark)];
     }
 
     textarea, input:focus {
@@ -43,7 +43,7 @@
     }
 
     .profileInput{
-        @apply pi file:border-0 file:bg-fuchsia-500 file:text-white file:rounded-sm;
+        @apply pi file:border-0 file:bg-[var(--brand)] file:text-white file:rounded-sm;
     }
 
     .flex-col-gap-2{
@@ -59,8 +59,10 @@
     }
 
     .input-title{
-        @apply text-[1rem] text-white font-semibold;
+        @apply text-[1rem] font-semibold;
+        color: var(--input-title-color);
     }
+
 
     .f-col{
         @apply flex flex-col;

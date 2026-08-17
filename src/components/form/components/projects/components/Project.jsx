@@ -8,7 +8,7 @@ import { useTranslations } from "../../../../../i18n/I18nProvider";
 const Project = ({ project, index }) => {
   const t = useTranslations();
   const resumeData = useResumeStore((state) => state.resumeData);
-  const setResumeData = useResumeStore((state) => state.setResumeData);
+  const brandContrast = useResumeStore((s) => s.brandContrast);
 
   const handleProject = (e, index) => {
     const newProjects = [...resumeData.projects];
@@ -92,7 +92,8 @@ const Project = ({ project, index }) => {
           setResumeData({ ...resumeData, projects: newProjects });
         }}
         aria-label={t("common.remove")}
-        className="p-2 h-fit text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 h-fit bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

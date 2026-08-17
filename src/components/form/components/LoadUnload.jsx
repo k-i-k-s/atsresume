@@ -8,6 +8,7 @@ import { useTranslations } from "../../../i18n/I18nProvider";
 const LoadUnload = () => {
   const resumeData = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
+  const brandColor = useResumeStore((state) => state.brandColor);
   const t = useTranslations();
 
   // load backup resume data
@@ -34,10 +35,17 @@ const LoadUnload = () => {
 
   return (
     <div className="flex flex-col flex-wrap w-full gap-4 mb-2 items-center justify-center">
-      <div className="inline-flex flex-row items-center gap-2">
-        <h2 className="text-[1.2rem] text-white">{t("loadUnload.loadData")}</h2>
-        <label className="p-2 text-white bg-fuchsia-700 rounded cursor-pointer">
-          <FaCloudUploadAlt className="text-[1.2rem] text-white" />
+      <label
+        className="inline-flex flex-row items-center gap-2 cursor-pointer"
+        style={{color: 'var(--brand-text)'}}
+        aria-label={t("common.loadData")}>
+        <h2 className="text-[1.2rem]">{t("loadUnload.loadData")}</h2>
+
+        <div
+          className="p-2 rounded"
+          style={{ backgroundColor: brandColor, color: 'var(--brand-text)' }}>
+          <FaCloudUploadAlt className="text-[1.2rem]" />
+
           <input
             aria-label={t("common.loadData")}
             type="file"
@@ -45,24 +53,27 @@ const LoadUnload = () => {
             onChange={handleLoad}
             accept=".json"
           />
-        </label>
-      </div>
-      <div className="inline-flex flex-row items-center gap-2">
-        <h2 className="text-[1.2rem] text-white">{t("loadUnload.saveData")}</h2>
+        </div>
+      </label>
+      <label
+        className="inline-flex flex-row items-center gap-2 cursor-pointer"
+        style={{color: 'var(--brand-text)'}}
+        aria-label={t("common.saveData")}>
+        <h2 className="text-[1.2rem]">{t("loadUnload.saveData")}</h2>
+
         <button
-          aria-label={t("common.saveData")}
-          className="p-2 text-white bg-fuchsia-700 rounded"
+          className="p-2 rounded"
+          style={{ backgroundColor: brandColor, color: 'var(--brand-text)' }}
           onClick={(event) =>
             handleDownload(
               resumeData,
               resumeData.name + " by ATSResume.json",
               event
             )
-          }
-        >
-          <FaCloudDownloadAlt className="text-[1.2rem] text-white" />
+          }>
+          <FaCloudDownloadAlt className="text-[1.2rem]" />
         </button>
-      </div>
+      </label>
     </div>
   );
 };

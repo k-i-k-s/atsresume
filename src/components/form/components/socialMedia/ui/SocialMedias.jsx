@@ -12,7 +12,7 @@ const SocialMedias = () => {
     (state) => state.resumeData,
   );
   const setResumeData = useResumeStore((state) => state.setResumeData);
-
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
     <div className="flex-col-gap-2">
       <h3 className="input-title">{t("socialMedia.title")}</h3>
@@ -37,7 +37,8 @@ const SocialMedias = () => {
           });
         }}
         aria-label={t("common.add")}
-        className="p-2 w-[37px] text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 w-[37px] bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <MdAddCircle />
       </button>

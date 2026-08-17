@@ -7,6 +7,7 @@ import { MdAddCircle } from "react-icons/md";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Educations = () => {
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   const t = useTranslations();
   const { education, ...resumeData } = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
@@ -31,7 +32,8 @@ const Educations = () => {
           });
         }}
         aria-label={t("common.add")}
-        className="p-2 w-[37px] text-white bg-fuchsia-700 rounded text-xl"
+        className="p-2 w-[37px] bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <MdAddCircle />
       </button>

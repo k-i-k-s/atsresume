@@ -9,7 +9,7 @@ const SocialMediaComponent = ({ socialMedia, index }) => {
   const t = useTranslations();
   const resumeData = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
-
+  const brandContrast = useResumeStore((s) => s.brandContrast);
   const handleSocialMedia = (e, index) => {
     const newSocialMedia = [...resumeData.socialMedia];
     newSocialMedia[index][e.target.name] = e.target.value.replace(
@@ -54,7 +54,8 @@ const SocialMediaComponent = ({ socialMedia, index }) => {
           setResumeData({ ...resumeData, socialMedia: newSocialMedia });
         }}
         aria-label={t("common.remove")}
-        className="p-2 text-white h-fit bg-fuchsia-700 rounded text-xl"
+        className="p-2 h-fit bg-[var(--brand)] rounded text-xl"
+        style={{ color: brandContrast }}
       >
         <BsTrash3 />
       </button>

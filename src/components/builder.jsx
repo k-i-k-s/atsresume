@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useEffect } from "react";
 import Meta from "../components/meta/Meta";
 import FormCloseOpenBtn from "../components/FormCloseOpenBtn";
@@ -8,6 +7,7 @@ import dynamic from "next/dynamic";
 import Form from "../components/form/ui/Form";
 import { useLocale } from "next-intl";
 import useResumeStore from "../store/useResumeStore";
+import { getContrastColor, darkenHex } from "../utils/getContrastColor";
 
 // server side rendering false
 const Print = dynamic(() => import("../components/utility/WinPrint"), {
@@ -17,20 +17,18 @@ const Print = dynamic(() => import("../components/utility/WinPrint"), {
 export default function Builder() {
   // Use next-intl hook for locale
   const locale = useLocale();
-  const { formClose, setFormClose, initializeFromStorage, resetResumeData } = useResumeStore();
+  const { formClose, setFormClose, initializeFromStorage, resetResumeData, brandColor } = useResumeStore();
 
-  // Initialize from localStorage on mount
+  // Apply brand color as CSS variable on body for components that reference it
   useEffect(() => {
-    initializeFromStorage();
-  }, []);
-
-  // Sync resume data when locale changes (if no stored data)
-  useEffect(() => {
-    const storedData = localStorage.getItem('atsresume-data');
-    if (!storedData) {
-      resetResumeData(locale);
-    }
-  }, [locale]);
+    const contrast = getContrastColor(brandColor);
+    // Darken brand color slightly for hover states (multiply brightness by 0.85)
+    const darkened = darkenHex(brandColor, 0.85);
+    document.body.style.setProperty('--brand', brandColor);
+    document.body.style.setProperty('--brand-dark', darkened);
+    document.body.style.setProperty('--brand-text', contrast);
+    document.body.style.setProperty('--input-title-color', contrast);
+  }, [brandColor]);
 
   return (
     <>

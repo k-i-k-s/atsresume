@@ -5,11 +5,12 @@ import useResumeStore from "../../../store/useResumeStore";
 
 const Header = ({ icons }) => {
   const resumeData = useResumeStore((state) => state.resumeData);
+  const brandColor = useResumeStore((state) => state.brandColor);
 
   return (
     <div className="f-col items-center mb-1">
       {resumeData.profilePicture.length > 0 && (
-        <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-fuchsia-700">
+        <div className="w-24 h-24 rounded-full overflow-hidden border-2" style={{ borderColor: brandColor }}>
           <Image
             src={resumeData.profilePicture}
             alt="profile"

@@ -24,4 +24,4 @@ export const localeEmojis: Record<string, string> = locales.reduce((acc, locale)
   const lang = getLanguage(locale);
   acc[locale] = lang?.flag?.emoji || "";
   return acc;
-}, {});
+}, {} as Record<string, string>);
