@@ -117,11 +117,13 @@ const WorkExperience = ({ item, index }) => {
               {item.company}
             </p>
 
+          {!item.hideDate && (
             <DateRange
               startYear={item.startYear}
               endYear={item.endYear}
               id={`work-experience-start-end-date`}
             />
+          )}
           </div>
 
           <p

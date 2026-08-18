@@ -3,6 +3,7 @@
 import React from "react";
 import useResumeStore from "../../../../../store/useResumeStore";
 import { BsTrash3 } from "react-icons/bs";
+import { FaCalendarXmark } from "react-icons/fa6";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const WorkExperience = ({ workExperience, index }) => {
@@ -21,8 +22,6 @@ const WorkExperience = ({ workExperience, index }) => {
       <div className="flex-1">
         <input
           type="text"
-          placeholder={t("workExperience.company")}
-          name="company"
           className="w-full other-input"
           value={workExperience.company}
           onChange={(e) =>
@@ -94,6 +93,19 @@ const WorkExperience = ({ workExperience, index }) => {
         </div>
       </div>
 
+      <button
+        type="button"
+        onClick={() => {
+          const newWorkExperience = [...resumeData.workExperience];
+          newWorkExperience[index] = { ...newWorkExperience[index], hideDate: !newWorkExperience[index].hideDate };
+          setResumeData({ ...resumeData, workExperience: newWorkExperience });
+        }}
+        aria-label={t("common.hideDate")}
+        className={`p-2 h-fit rounded text-xl ${workExperience.hideDate ? "bg-[var(--brand)]" : "bg-gray-200"}`}
+        style={{ color: workExperience.hideDate ? brandContrast : "#374151" }}
+      >
+        <FaCalendarXmark />
+      </button>
       <button
         type="button"
         onClick={() => {

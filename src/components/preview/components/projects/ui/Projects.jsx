@@ -123,11 +123,13 @@ const Projects = ({ onProjectChange }) => {
                   >
                     <div className="flex flex-row justify-between space-y-1">
                       <p className="content i-bold">{item.name}</p>
-                      <DateRange
-                        startYear={item.startYear}
-                        endYear={item.endYear}
-                        id={`projects-start-end-date`}
-                      />
+                      {!item.hideDate && (
+                        <DateRange
+                          startYear={item.startYear}
+                          endYear={item.endYear}
+                          id={`projects-start-end-date`}
+                        />
+                      )}
                     </div>
 
                     <Link

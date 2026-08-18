@@ -3,6 +3,7 @@
 import React from "react";
 import useResumeStore from "../../../../../store/useResumeStore";
 import { BsTrash3 } from "react-icons/bs";
+import { FaCalendarXmark } from "react-icons/fa6";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Project = ({ project, index }) => {
@@ -83,6 +84,19 @@ const Project = ({ project, index }) => {
         </div>
       </div>
 
+      <button
+        type="button"
+        onClick={() => {
+          const newProjects = [...resumeData.projects];
+          newProjects[index] = { ...newProjects[index], hideDate: !newProjects[index].hideDate };
+          setResumeData({ ...resumeData, projects: newProjects });
+        }}
+        aria-label={t("common.hideDate")}
+        className={`p-2 h-fit rounded text-xl ${project.hideDate ? "bg-[var(--brand)]" : "bg-gray-200"}`}
+        style={{ color: project.hideDate ? brandContrast : "#374151" }}
+      >
+        <FaCalendarXmark />
+      </button>
       <button
         type="button"
         onClick={() => {

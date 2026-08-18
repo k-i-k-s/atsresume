@@ -2,6 +2,7 @@
   "common": {
     "add": "Ajouter",
     "remove": "Supprimer",
+    "hideDate": "Masquer la date",
     "save": "Enregistrer",
     "load": "Charger",
     "saveData": "Enregistrer les données",
