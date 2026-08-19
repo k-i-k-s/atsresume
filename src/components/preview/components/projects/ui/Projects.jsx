@@ -7,6 +7,7 @@ import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import useResumeStore from "../../../../../store/useResumeStore";
+import DragHandle from "../../DragHandle";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
@@ -74,7 +75,7 @@ const Projects = ({ onProjectChange }) => {
 
   // Handler for adding a new achievement when pressing Enter on the last item
   const handleAddNewAchievement = (projectIndex, insertIndex) => {
-    const project = resumeData.projects[projectIndex];
+    const project = projects[projectIndex];
     const currentAchievements =
       typeof project.keyAchievements === "string"
         ? project.keyAchievements.split("\n")
@@ -115,12 +116,12 @@ const Projects = ({ onProjectChange }) => {
                   <div
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    {...provided.dragHandleProps}
-                    className={`mb-1 ${
+                    className={`dnd-item mb-1 ${
                       snapshot.isDragging &&
-                      "outline-dashed outline-2 outline-gray-400 bg-white"
+                      "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                     }`}
                   >
+                    <DragHandle dragHandleProps={provided.dragHandleProps} />
                     <div className="flex flex-row justify-between space-y-1">
                       <p className="content i-bold">{item.name}</p>
                       {!item.hideDate && (
@@ -171,14 +172,14 @@ const Projects = ({ onProjectChange }) => {
                                 <li
                                   ref={provided.innerRef}
                                   {...provided.draggableProps}
-                                  {...provided.dragHandleProps}
-                                  className={`
+                                  className={`dnd-item
                                           hover:outline-dashed hover:outline-2 hover:outline-gray-400
                                           ${
                                             snapshot.isDragging &&
-                                            "outline-dashed outline-2 outline-gray-400 bg-white"
+                                            "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                                           }`}
                                 >
+                                  <DragHandle dragHandleProps={provided.dragHandleProps} />
                                   <AchievementItem
                                     achievement={achievement}
                                     index={subIndex}

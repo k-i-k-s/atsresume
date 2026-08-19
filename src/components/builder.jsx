@@ -19,6 +19,11 @@ export default function Builder() {
   const locale = useLocale();
   const { formClose, setFormClose, initializeFromStorage, resetResumeData, brandColor } = useResumeStore();
 
+  // Load saved resume data from localStorage on first mount
+  useEffect(() => {
+    initializeFromStorage();
+  }, [initializeFromStorage]);
+
   // Apply brand color as CSS variable on body for components that reference it
   useEffect(() => {
     const contrast = getContrastColor(brandColor);

@@ -6,6 +6,7 @@ import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
 import useResumeStore from "../../../../../store/useResumeStore";
 import AchievementItem from "./AchievmentItem";
+import DragHandle from "../../DragHandle";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Droppable = dynamic(
@@ -101,12 +102,12 @@ const WorkExperience = ({ item, index }) => {
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          className={`mb-1 ${
+          className={`dnd-item mb-1 ${
             snapshot.isDragging &&
-            "outline-dashed outline-2 outline-gray-400 bg-white"
+            "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
           }`}
         >
+          <DragHandle dragHandleProps={provided.dragHandleProps} />
           <div className="flex flex-row justify-between space-y-1">
             <p
               className="content i-bold"
@@ -176,11 +177,11 @@ const WorkExperience = ({ item, index }) => {
                           <li
                             ref={provided.innerRef}
                             {...provided.draggableProps}
-                            {...provided.dragHandleProps}
-                            className={`
+                            className={`dnd-item
                                 hover:outline-dashed hover:outline-2 hover:outline-gray-400
-                                ${snapshot.isDragging && "outline-dashed outline-2 outline-gray-400 bg-white"}`}
+                                ${snapshot.isDragging && "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"}`}
                           >
+                            <DragHandle dragHandleProps={provided.dragHandleProps} />
                             <AchievementItem
                               achievement={responsibility}
                               index={subIndex}
@@ -240,14 +241,14 @@ const WorkExperience = ({ item, index }) => {
                           <li
                             ref={provided.innerRef}
                             {...provided.draggableProps}
-                            {...provided.dragHandleProps}
-                            className={`
+                            className={`dnd-item
                                         hover:outline-dashed hover:outline-2 hover:outline-gray-400
                                         ${
                                           snapshot.isDragging &&
-                                          "outline-dashed outline-2 outline-gray-400 bg-white"
+                                          "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                                         }`}
                           >
+                            <DragHandle dragHandleProps={provided.dragHandleProps} />
                             <AchievementItem
                               achievement={achievement}
                               index={subIndex}

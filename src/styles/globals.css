@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-    
+
     body {
         @apply font-[sans-serif];
     }
@@ -117,8 +117,58 @@
     font-weight: 700 !important;
 }
 
+/* Drag affordance: hover-only left border + grip icon on each draggable item. */
+.dnd-item{
+    position: relative;
+}
+
+.drag-handle{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Sit fully left of the item's text zone so the strip never covers
+       the first character. On list rows this lands in the ul gutter. */
+    left: -1.25rem;
+    padding-right: 1.25rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand, #3b82f6);
+    border-left: 3px solid var(--brand, #3b82f6);
+    border-style: double;
+    background: linear-gradient(to right, rgba(0,0,0,.1) 0%, transparent 37.5%);
+    cursor: grab;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+
+.drag-handle:active{
+    cursor: grabbing;
+}
+
+.drag-handle:hover{
+  background: linear-gradient(to right, rgba(80,80,80,.5) 0%, transparent 37.5%);
+}
+.drag-handle:hover svg {
+  color: rgba(80,80,80,.75);
+  zoom: 1.2;
+}
+
+.dnd-item:hover > .drag-handle,
+.dnd-item-dragging > .drag-handle{
+    opacity: 1;
+    pointer-events: auto;
+}
+
 @media print {
     .exclude-print {
+        display: none;
+    }
+
+    /* Drag handles must not appear on the printed CV */
+    .drag-handle {
         display: none;
     }
 

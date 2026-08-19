@@ -7,6 +7,7 @@ import HtmlContent from "../components/ui/HtmlContent";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import useResumeStore from "../../../store/useResumeStore";
+import DragHandle from "./DragHandle";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
@@ -74,12 +75,12 @@ const LeftSide = () => {
                   <div
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    {...provided.dragHandleProps}
-                    className={`mb-1 ${
+                    className={`dnd-item mb-1 ${
                       snapshot.isDragging &&
-                      "outline-dashed outline-2 outline-gray-400 bg-white"
+                      "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                     }`}
                   >
+                    <DragHandle dragHandleProps={provided.dragHandleProps} />
                     <Skills title={skill.title} skills={skill.skills} />
                   </div>
                 )}
