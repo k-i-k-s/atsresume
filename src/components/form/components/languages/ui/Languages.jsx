@@ -12,7 +12,7 @@ const Languages = () => {
   const setResumeData = useResumeStore((state) => state.setResumeData);
   const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-languages">
       <h3 className="input-title">{t("languages.title")}</h3>
 
       {languages.map((lang, index) => (

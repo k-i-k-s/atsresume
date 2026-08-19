@@ -5,12 +5,13 @@ import useResumeStore from "../../../store/useResumeStore";
 
 const Header = ({ icons }) => {
   const resumeData = useResumeStore((state) => state.resumeData);
-  const brandColor = useResumeStore((state) => state.brandColor);
+  const focusFormSection = useResumeStore((state) => state.focusFormSection);
+  const goPersonalInfo = () => focusFormSection("form-section-personal-information");
 
   return (
     <div className="f-col items-center mb-1">
       {resumeData.profilePicture.length > 0 && (
-        <div className="w-24 h-24 rounded-full overflow-hidden border-2" style={{ borderColor: brandColor }}>
+        <div className="w-24 h-24 rounded-full overflow-hidden border-2 cursor-pointer transition-opacity hover:opacity-75" style={{ borderColor: brandColor }} onClick={goPersonalInfo}>
           <Image
             src={resumeData.profilePicture}
             alt="profile"
@@ -21,19 +22,21 @@ const Header = ({ icons }) => {
         </div>
       )}
 
-      <h1 className="name">{resumeData.name}</h1>
-      <p className="profession">{resumeData.position}</p>
+      <h1 className="name cursor-pointer transition-opacity hover:opacity-75" onClick={goPersonalInfo}>{resumeData.name}</h1>
+      <p className="profession cursor-pointer transition-opacity hover:opacity-75" onClick={goPersonalInfo}>{resumeData.position}</p>
 
-      <ContactInfo
-        mainclass="flex flex-row gap-1 mb-1 contact"
-        linkclass="inline-flex items-center gap-1"
-        teldata={resumeData.contactInformation}
-        emaildata={resumeData.email}
-        addressdata={resumeData.address}
-        telicon={<MdPhone />}
-        emailicon={<MdEmail />}
-        addressicon={<MdLocationOn />}
-      />
+      <div className="cursor-pointer transition-opacity hover:opacity-75" onClick={goPersonalInfo}>
+        <ContactInfo
+          mainclass="flex flex-row gap-1 mb-1 contact"
+          linkclass="inline-flex items-center gap-1"
+          teldata={resumeData.contactInformation}
+          emaildata={resumeData.email}
+          addressdata={resumeData.address}
+          telicon={<MdPhone />}
+          emailicon={<MdEmail />}
+          addressicon={<MdLocationOn />}
+        />
+      </div>
 
       <div className="flex items-center justify-center gap-1">
         {resumeData.socialMedia.map((socialMedia, index) => {
@@ -45,7 +48,8 @@ const Header = ({ icons }) => {
               title={socialMedia.socialMedia}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 social-media align-center justify-center"
+              className="inline-flex items-center gap-1 social-media align-center justify-center cursor-pointer transition-opacity hover:opacity-75"
+              onClick={() => focusFormSection("form-section-social-media")}
             >
               {icons.map((icon, index) => {
                 if (icon.name === socialMedia.socialMedia.toLowerCase()) {

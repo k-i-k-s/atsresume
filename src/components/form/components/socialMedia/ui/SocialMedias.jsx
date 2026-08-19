@@ -14,7 +14,7 @@ const SocialMedias = () => {
   const setResumeData = useResumeStore((state) => state.setResumeData);
   const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-social-media">
       <h3 className="input-title">{t("socialMedia.title")}</h3>
 
       {socialMedia.map((socialMedia, index) => (

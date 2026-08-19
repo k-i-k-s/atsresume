@@ -18,7 +18,7 @@ const Project = ({ project, index }) => {
   };
 
   return (
-    <div className="flex w-fill gap-5 items-top">
+    <div className="flex w-fill gap-5 items-top" id={`form-project-${index}`}>
       <div className="flex-1">
         {/* Project name */}
         <input

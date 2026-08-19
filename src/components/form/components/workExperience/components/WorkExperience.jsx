@@ -18,7 +18,7 @@ const WorkExperience = ({ workExperience, index }) => {
   };
 
   return (
-    <div className="flex w-fill gap-5 items-top">
+    <div className="flex w-fill gap-5 items-top" id={`form-work-experience-${index}`}>
       <div className="flex-1">
         <input
           type="text"

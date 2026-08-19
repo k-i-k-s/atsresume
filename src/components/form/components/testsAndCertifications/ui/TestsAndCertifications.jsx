@@ -12,7 +12,7 @@ const TestsAndCertifications = () => {
   const setResumeData = useResumeStore((state) => state.setResumeData);
 const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-certifications">
       <h3 className="input-title">{t("testsAndCertifications.title")}</h3>
 
       {certifications.map((cert, index) => (

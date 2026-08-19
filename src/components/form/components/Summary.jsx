@@ -11,7 +11,7 @@ const Summary = () => {
   const t = useTranslations();
 
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-summary">
       <h2 className="input-title">{t("summary.title")}</h2>
       <div className="grid-4">
         <textarea

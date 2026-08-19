@@ -12,7 +12,7 @@ const PersonalInformation = ({}) => {
   const t = useTranslations();
 
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-personal-information">
       <h2 className="input-title">{t("personalInformation.title")}</h2>
       <div className="grid-4">
         <input

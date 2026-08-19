@@ -17,7 +17,7 @@ const Education = ({ education, index }) => {
   };
 
   return (
-    <div className="flex w-fill gap-5 items-top">
+    <div className="flex w-fill gap-5 items-top" id={`form-education-${index}`}>
       <div className="flex-1">
         <input
           type="text"

@@ -6,7 +6,7 @@ import SkillLine from "./SkillLine";
 import { MdAddCircle } from "react-icons/md";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
-const SkillsGroup = ({ title }) => {
+const SkillsGroup = ({ title, index }) => {
   const t = useTranslations();
   const { skills } = useResumeStore((state) => state.resumeData);
   const setResumeData = useResumeStore((state) => state.setResumeData);
@@ -20,7 +20,7 @@ const SkillsGroup = ({ title }) => {
 
 
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id={`form-skill-group-${index}`}>
       <h3 className="input-title">{title}</h3>
 
       {skillType.skills.map((skill, index) => (

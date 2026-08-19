@@ -13,7 +13,7 @@ const Educations = () => {
   const setResumeData = useResumeStore((state) => state.setResumeData);
 
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-education">
       <h2 className="input-title">{t("education.title")}</h2>
 
       {education.map((education, index) => (

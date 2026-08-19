@@ -58,6 +58,7 @@ const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
 const Projects = ({ onProjectChange }) => {
   const t = useTranslations();
   const { projects } = useResumeStore((state) => state.resumeData);
+  const focusFormSection = useResumeStore((state) => state.focusFormSection);
 
   // Handler for project field changes
   const handleProjectFieldChange = (index, fieldName, newValue) => {
@@ -93,9 +94,10 @@ const Projects = ({ onProjectChange }) => {
       {(provided) => (
         <div {...provided.droppableProps} ref={provided.innerRef}>
           <h2
-            className="section-title mb-1 border-b-2 border-gray-300 editable"
+            className="section-title mb-1 border-b-2 border-gray-300 editable cursor-pointer transition-opacity hover:opacity-75"
             contentEditable
             suppressContentEditableWarning
+            onClick={() => focusFormSection("form-section-projects")}
           >
             {t("preview.projects")}
           </h2>
@@ -116,10 +118,11 @@ const Projects = ({ onProjectChange }) => {
                   <div
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    className={`dnd-item mb-1 ${
+                    className={`dnd-item mb-1 cursor-pointer transition-opacity hover:opacity-75 ${
                       snapshot.isDragging &&
                       "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                     }`}
+                    onClick={() => focusFormSection([`form-project-${index}`, "form-section-projects"])}
                   >
                     <DragHandle dragHandleProps={provided.dragHandleProps} />
                     <div className="flex flex-row justify-between space-y-1">

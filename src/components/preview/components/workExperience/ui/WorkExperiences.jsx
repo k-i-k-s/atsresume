@@ -16,15 +16,17 @@ const WorkExperiences = () => {
   const { workExperience } = useResumeStore(
     (state) => state.resumeData,
   );
+  const focusFormSection = useResumeStore((state) => state.focusFormSection);
 
   return (
     <Droppable droppableId="work-experience" type="WORK_EXPERIENCE" isDropDisabled={false}>
       {(provided) => (
         <div {...provided.droppableProps} ref={provided.innerRef}>
           <h3
-            className="section-title mb-1 border-b-2 border-gray-300 editable"
+            className="section-title mb-1 border-b-2 border-gray-300 editable cursor-pointer transition-opacity hover:opacity-75"
             contentEditable
             suppressContentEditableWarning
+            onClick={() => focusFormSection("form-section-work-experience")}
           >
             {t("preview.workExperience")}
           </h3>

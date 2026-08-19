@@ -6,11 +6,12 @@ const Skills = () => {
   const resumeData = useResumeStore((state) => state.resumeData);
 
   return (
-    <div>
+    <div id="form-section-skills">
       {
         resumeData.skills.map((skill, index) => (
           <SkillsGroup
             title={skill.title}
+            index={index}
             key={index}
           />
         ))

@@ -22,6 +22,7 @@ const Draggable = dynamic(
 const WorkExperience = ({ item, index }) => {
   const t = useTranslations();
   const handleDeepChange = useResumeStore((state) => state.handleDeepChange);
+  const focusFormSection = useResumeStore((state) => state.focusFormSection);
 
   const handleSimpleChange = (prop, newValue) =>
     handleDeepChange("workExperience")(index, prop, newValue);
@@ -102,10 +103,11 @@ const WorkExperience = ({ item, index }) => {
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          className={`dnd-item mb-1 ${
+          className={`dnd-item mb-1 cursor-pointer transition-opacity hover:opacity-75 ${
             snapshot.isDragging &&
             "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
           }`}
+          onClick={() => focusFormSection([`form-work-experience-${index}`, "form-section-work-experience"])}
         >
           <DragHandle dragHandleProps={provided.dragHandleProps} />
           <div className="flex flex-row justify-between space-y-1">

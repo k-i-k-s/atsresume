@@ -18,6 +18,32 @@ const useResumeStore = create((set, get) => ({
 
   setFormClose: (value) => set({ formClose: value }),
 
+  // Scroll the (left) form panel to a section when a preview element is clicked.
+  // `ids` is an id or ordered list of candidate ids (entry first, section as fallback).
+  focusFormSection: (ids) => {
+    const candidates = Array.isArray(ids) ? ids : [ids];
+    set({ formClose: false });
+    const tryScroll = (retries) => {
+      for (const id of candidates) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          // Brief highlight so the jump is visible; reflow to restart on rapid clicks.
+          el.classList.remove("form-focus-flash");
+          void el.offsetWidth;
+          el.classList.add("form-focus-flash");
+          setTimeout(() => el.classList.remove("form-focus-flash"), 1300);
+          return;
+        }
+      }
+      if (retries > 0) {
+        requestAnimationFrame(() => tryScroll(retries - 1));
+      }
+    };
+    // One frame lets React commit a freshly opened form panel before we look it up.
+    requestAnimationFrame(() => tryScroll(10));
+  },
+
   setBrandColor: (color) => {
     localStorage.setItem('atsresume-brand-color', color);
     const contrast = getContrastColor(color);

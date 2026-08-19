@@ -12,7 +12,7 @@ const WorkExperiences = () => {
   const t = useTranslations();
   const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
-    <div className="flex-col-gap-2">
+    <div className="flex-col-gap-2" id="form-section-work-experience">
       <h2 className="input-title">{t("workExperience.title")}</h2>
 
       {workExperience.map((workExperience, index) => (

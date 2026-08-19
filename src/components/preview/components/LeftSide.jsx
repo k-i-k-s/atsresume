@@ -23,11 +23,12 @@ const LeftSide = () => {
   const { summary, education, skills, languages, certifications } =
     useResumeStore((state) => state.resumeData);
   const handleSummaryChange = useResumeStore((state) => state.handleSummaryChange);
+  const focusFormSection = useResumeStore((state) => state.focusFormSection);
 
   return (
     <div className="col-span-1 space-y-2">
       {summary.length > 0 && (
-        <div className="mb-1">
+        <div className="mb-1 cursor-pointer transition-opacity hover:opacity-75" onClick={() => focusFormSection("form-section-summary")}>
           <h3 className="section-title mb-1 border-b-2 border-gray-300">
             {t("preview.summary")}
           </h3>
@@ -48,7 +49,7 @@ const LeftSide = () => {
           </h2>
 
           {education.map((item, index) => (
-            <div key={index} className="mb-1">
+            <div key={index} className="mb-1 cursor-pointer transition-opacity hover:opacity-75" onClick={() => focusFormSection([`form-education-${index}`, "form-section-education"])}>
               <p className="content i-bold">{item.degree}</p>
               <p className="content">{item.school}</p>
 
@@ -75,10 +76,11 @@ const LeftSide = () => {
                   <div
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    className={`dnd-item mb-1 ${
+                    className={`dnd-item mb-1 cursor-pointer transition-opacity hover:opacity-75 ${
                       snapshot.isDragging &&
                       "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                     }`}
+                    onClick={() => focusFormSection([`form-skill-group-${index}`, "form-section-skills"])}
                   >
                     <DragHandle dragHandleProps={provided.dragHandleProps} />
                     <Skills title={skill.title} skills={skill.skills} />
@@ -92,7 +94,7 @@ const LeftSide = () => {
         )}
       </Droppable>
 
-      <div>
+      <div className="cursor-pointer transition-opacity hover:opacity-75" onClick={() => focusFormSection("form-section-languages")}>
         <h3 className="section-title mb-1 border-b-2 border-gray-300">
           {t("preview.languages")}
         </h3>
@@ -101,7 +103,7 @@ const LeftSide = () => {
       </div>
 
       {certifications.length > 0 && (
-        <div>
+        <div className="cursor-pointer transition-opacity hover:opacity-75" onClick={() => focusFormSection("form-section-certifications")}>
           <h3 className="section-title mb-1 border-b-2 border-gray-300">
             {t("preview.certifications")}
           </h3>
