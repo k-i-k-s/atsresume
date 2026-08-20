@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import useResumeStore from "../../../../../store/useResumeStore";
 import DragHandle from "../../DragHandle";
+import AchievementItem from "../../../ui/AchievmentItem";
 
 const Droppable = dynamic(
   () => import("@hello-pangea/dnd").then((mod) => mod.Droppable),
@@ -18,66 +19,29 @@ const Draggable = dynamic(
   { ssr: false, loading: () => <div /> },
 );
 
-// Individual achievement item with sync capability
-const AchievementItem = ({ achievement, index, onChange, onAddNew }) => {
-  const itemRef = useRef(null);
-
-  useEffect(() => {
-    if (itemRef.current && itemRef.current.innerHTML !== achievement) {
-      itemRef.current.innerHTML = achievement;
-    }
-  }, [achievement]);
-
-  const handleBlur = () => {
-    if (itemRef.current && onChange) {
-      onChange(itemRef.current.innerHTML);
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      if (onAddNew) {
-        onAddNew(index);
-      }
-    }
-  };
-
-  return (
-    <div
-      ref={itemRef}
-      contentEditable
-      suppressContentEditableWarning
-      onBlur={handleBlur}
-      onKeyDown={handleKeyDown}
-      dangerouslySetInnerHTML={{ __html: achievement }}
-    />
-  );
-};
-
-const Projects = ({ onProjectChange }) => {
+const Projects = () => {
   const t = useTranslations();
   const { projects } = useResumeStore((state) => state.resumeData);
+  const handleDeepChange = useResumeStore((state) => state.handleDeepChange);
   const focusFormSection = useResumeStore((state) => state.focusFormSection);
+
   if (!projects || projects.length === 0) {
     return null;
   }
 
   // Handler for project field changes
-  const handleProjectFieldChange = (index, fieldName, newValue) => {
-    if (onProjectChange) {
-      onProjectChange(index, fieldName, newValue);
-    }
-  };
+  const handleProjectFieldChange = (index, fieldName, newValue) =>
+    handleDeepChange("projects")(index, fieldName, newValue);
 
   // Handler for key achievements changes
-  const handleKeyAchievementsChange = (index, newAchievements) => {
-    if (onProjectChange) {
-      onProjectChange(index, "keyAchievements", newAchievements.join("\n"));
-    }
-  };
+  const handleKeyAchievementsChange = (index, newAchievements) =>
+    handleDeepChange("projects")(
+      index,
+      "keyAchievements",
+      newAchievements.join("\n"),
+    );
 
-  // Handler for adding a new achievement when pressing Enter on the last item
+  // Handler for adding a new achievement when pressing Enter on an item
   const handleAddNewAchievement = (projectIndex, insertIndex) => {
     const project = projects[projectIndex];
     const currentAchievements =
@@ -88,6 +52,20 @@ const Projects = ({ onProjectChange }) => {
       ...currentAchievements.slice(0, insertIndex + 1),
       "",
       ...currentAchievements.slice(insertIndex + 1),
+    ];
+    handleKeyAchievementsChange(projectIndex, newAchievements);
+  };
+
+  // Handler for removing an achievement (Backspace on an empty item)
+  const handleRemoveAchievement = (projectIndex, removeIndex) => {
+    const project = projects[projectIndex];
+    const currentAchievements =
+      typeof project.keyAchievements === "string"
+        ? project.keyAchievements.split("\n")
+        : [];
+    const newAchievements = [
+      ...currentAchievements.slice(0, removeIndex),
+      ...currentAchievements.slice(removeIndex + 1),
     ];
     handleKeyAchievementsChange(projectIndex, newAchievements);
   };
@@ -108,7 +86,7 @@ const Projects = ({ onProjectChange }) => {
             const currentAchievements =
               typeof item.keyAchievements === "string"
                 ? item.keyAchievements.split("\n")
-                : [];
+                : [""];
 
             return (
               <Draggable
@@ -144,14 +122,16 @@ const Projects = ({ onProjectChange }) => {
                       )}
                     </div>
 
-                    {item.link && <Link
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="content"
-                    >
-                      {item.link}
-                    </Link>}
+                    {item.link && (
+                      <Link
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="content"
+                      >
+                        {item.link}
+                      </Link>
+                    )}
 
                     <HtmlContent
                       value={item.description}
@@ -209,6 +189,12 @@ const Projects = ({ onProjectChange }) => {
                                     }}
                                     onAddNew={(subIndex) =>
                                       handleAddNewAchievement(index, subIndex)
+                                    }
+                                    onRemove={(removeIndex) =>
+                                      handleRemoveAchievement(
+                                        index,
+                                        removeIndex,
+                                      )
                                     }
                                   />
                                 </li>

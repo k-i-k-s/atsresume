@@ -8,8 +8,7 @@ import { useTranslations } from "../../../../../i18n/I18nProvider";
 
 const Project = ({ project, index }) => {
   const t = useTranslations();
-  const resumeData = useResumeStore((state) => state.resumeData);
-  const brandContrast = useResumeStore((s) => s.brandContrast);
+  const { resumeData, setResumeData, brandContrast } = useResumeStore();
 
   const handleProject = (e, index) => {
     const newProjects = [...resumeData.projects];
@@ -27,7 +26,7 @@ const Project = ({ project, index }) => {
           name="name"
           className="w-full other-input"
           value={project.name}
-          onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+          onChange={(e) => handleProject(e, index)}
         />
 
         {/* Link */}
@@ -36,8 +35,8 @@ const Project = ({ project, index }) => {
           placeholder={t("projects.link")}
           name="link"
           className="w-full other-input"
-          value={project.link}
-          onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+          value={project.link ?? ""}
+          onChange={(e) => handleProject(e, index)}
         />
 
         {/* Description */}
@@ -48,7 +47,7 @@ const Project = ({ project, index }) => {
           className="w-full other-input h-32"
           value={project.description}
           maxLength="250"
-          onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+          onChange={(e) => handleProject(e, index)}
         />
 
         {/* Key achievements */}
@@ -58,7 +57,7 @@ const Project = ({ project, index }) => {
           name="keyAchievements"
           className="w-full other-input h-40"
           value={project.keyAchievements}
-          onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+          onChange={(e) => handleProject(e, index)}
         />
 
         <div className="flex-wrap-gap-2">
@@ -69,7 +68,7 @@ const Project = ({ project, index }) => {
             name="startYear"
             className="flex-1 m-0 other-input"
             value={project.startYear}
-            onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+            onChange={(e) => handleProject(e, index)}
           />
 
           {/* End data */}
@@ -79,7 +78,7 @@ const Project = ({ project, index }) => {
             name="endYear"
             className="flex-1 m-0 other-input"
             value={project.endYear}
-            onChange={(e) => handleProject(resumeData, setResumeData, e, index)}
+            onChange={(e) => handleProject(e, index)}
           />
         </div>
       </div>

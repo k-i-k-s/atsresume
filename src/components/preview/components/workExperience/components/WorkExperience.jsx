@@ -5,7 +5,7 @@ import DateRange from "../../../../utility/DateRange";
 import HtmlContent from "../../ui/HtmlContent";
 import dynamic from "next/dynamic";
 import useResumeStore from "../../../../../store/useResumeStore";
-import AchievementItem from "./AchievmentItem";
+import AchievementItem from "../../../ui/AchievmentItem";
 import DragHandle from "../../DragHandle";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
 
