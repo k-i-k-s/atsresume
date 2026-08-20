@@ -22,6 +22,9 @@ const useResumeStore = create((set, get) => ({
   // Scroll the (left) form panel to a section when a preview element is clicked.
   // `ids` is an id or ordered list of candidate ids (entry first, section as fallback).
   focusFormSection: (ids) => {
+    // Below Tailwind's md breakpoint (768px) the panels stack in a column;
+    // tapping a preview element must not scroll the page up to the form panel.
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
     const candidates = Array.isArray(ids) ? ids : [ids];
     set({ formClose: false });
     const tryScroll = (retries) => {
