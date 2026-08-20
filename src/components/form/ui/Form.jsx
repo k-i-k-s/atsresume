@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useRef } from "react";
 import LoadUnload from "../components/LoadUnload";
 import LanguageSelector from "../components/languageSelector/components/LanguageSelector";
 import useResumeStore from "../../../store/useResumeStore";
+import AiPanel from "../../ai/AiPanel";
+import { AiProvider } from "../../ai/AiContext";
 import PersonalInformation from "../components/PersonalInformation";
 import SocialMedias from "../components/socialMedia/ui/SocialMedias";
 import Summary from "../components/Summary";
@@ -14,8 +16,32 @@ import TestsAndCertifications from "../components/testsAndCertifications/ui/Test
 import ThemeColor from "./ThemeColor";
 
 const Form = () => {
+  const resumeData = useResumeStore((state) => state.resumeData);
+  const applyFullResume = useResumeStore((state) => state.applyFullResume);
+  const mergeSection = useResumeStore((state) => state.mergeSection);
+  const aiPanelRef = useRef(null);
+
+  const scrollToAiPanel = () => {
+    aiPanelRef.current?.scrollTo();
+  };
+
+  const onSelectTarget = (section) => {
+    aiPanelRef.current?.setTarget(section);
+  };
+
+  const handleAiApply = (preview) => {
+    if (!preview.section) {
+      // Full resume generation
+      applyFullResume(preview);
+    } else {
+      // Section generation
+      mergeSection(preview.section, preview.data, preview.mode);
+    }
+  };
+
   return (
-    <form className="p-4 bg-[var(--brand)] exclude-print md:max-w-[40%] md:h-screen md:overflow-y-scroll">
+    <AiProvider value={{ scrollToAiPanel, onSelectTarget }}>
+    <form onSubmit={(e) => e.preventDefault()} className="p-4 bg-[var(--brand)] exclude-print md:max-w-[40%] md:h-screen md:overflow-y-scroll">
       <div className="flex gap-4 justify-center items-center">
         <LanguageSelector />
         <ThemeColor />
@@ -23,6 +49,7 @@ const Form = () => {
       <div className="flex justify-center items-center">
         <LoadUnload />
       </div>
+      <AiPanel ref={aiPanelRef} resumeData={resumeData} onApply={handleAiApply} />
       <PersonalInformation />
       <SocialMedias />
       <Summary />
@@ -33,6 +60,7 @@ const Form = () => {
       <Languages />
       <TestsAndCertifications />
     </form>
+    </AiProvider>
   );
 };
 

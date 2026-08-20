@@ -3,6 +3,7 @@
 import React from "react";
 import useResumeStore from "../../../store/useResumeStore";
 import { useTranslations } from "../../../i18n/I18nProvider";
+import SectionAiButton from "../../ai/SectionAiButton";
 
 const PersonalInformation = ({}) => {
   const resumeData = useResumeStore((state) => state.resumeData);
@@ -13,7 +14,7 @@ const PersonalInformation = ({}) => {
 
   return (
     <div className="flex-col-gap-2" id="form-section-personal-information">
-      <h2 className="input-title">{t("personalInformation.title")}</h2>
+      <h2 className="input-title">{t("personalInformation.title")}<SectionAiButton section="personalInformation" /></h2>
       <div className="grid-4">
         <input
           type="text"

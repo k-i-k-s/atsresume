@@ -5,6 +5,7 @@ import useResumeStore from "../../../../../store/useResumeStore";
 import Project from "../components/Project";
 import { MdAddCircle } from "react-icons/md";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
+import SectionAiButton from "../../../../ai/SectionAiButton";
 
 const Projects = () => {
   const resumeData = useResumeStore((state) => state.resumeData);
@@ -13,7 +14,7 @@ const Projects = () => {
   const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
     <div className="flex-col-gap-2" id="form-section-projects">
-      <h2 className="input-title">{t("projects.title")}</h2>
+      <h2 className="input-title">{t("projects.title")}<SectionAiButton section="projects" /></h2>
 
       {resumeData?.projects.map((project, index) => (
         <Project key={index} project={project} index={index} />

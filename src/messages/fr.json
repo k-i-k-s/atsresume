@@ -211,5 +211,41 @@
   "date": {
     "locale": "fr-FR",
     "present": "Présent"
+  },
+  "aiPanel": {
+    "title": "Générateur de CV par IA",
+    "targetLabel": "Cible",
+    "targets": {
+      "full": "CV complet",
+      "summary": "Résumé",
+      "education": "Éducation",
+      "workExperience": "Expérience professionnelle",
+      "projects": "Projets",
+      "skills": "Compétences",
+      "languages": "Langues",
+      "certifications": "Certifications"
+    },
+    "promptLabel": "Prompt",
+    "promptPlaceholder": "Décrivez le CV que vous voulez générer...",
+    "generateButton": "Générer",
+    "generatingLabel": "Génération...",
+    "cancelButton": "Annuler",
+    "applyButton": "Appliquer",
+    "discardButton": "Ignorer",
+    "apiKeyLabel": "Clé API",
+    "modelIdLabel": "ID du modèle",
+    "baseUrlLabel": "URL de base",
+    "providerLabel": "Fournisseur",
+    "fileDropzoneLabel": "Pièces jointes",
+    "fileDropzoneText": "Glissez-déposez vos fichiers ici ou cliquez pour parcourir",
+    "browseFiles": "Parcourir les fichiers",
+    "charCount": "Caractères",
+    "truncationWarning": "Fichier tronqué à 24k caractères",
+    "errorPrefix": "Erreur",
+    "reviewFullResume": "Réviser CV généré",
+    "reviewSection": "Réviser modifications de section",
+    "generateWithAi": "Générer avec l'IA",
+    "expand": "Déplier",
+    "collapse": "Replier"
   }
 }

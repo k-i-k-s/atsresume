@@ -122,7 +122,12 @@ const Projects = ({ onProjectChange }) => {
                       snapshot.isDragging &&
                       "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                     }`}
-                    onClick={() => focusFormSection([`form-project-${index}`, "form-section-projects"])}
+                    onClick={() =>
+                      focusFormSection([
+                        `form-project-${index}`,
+                        "form-section-projects",
+                      ])
+                    }
                   >
                     <DragHandle dragHandleProps={provided.dragHandleProps} />
                     <div className="flex flex-row justify-between space-y-1">
@@ -136,14 +141,15 @@ const Projects = ({ onProjectChange }) => {
                       )}
                     </div>
 
-                    <Link
+                    {item.link && <Link
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="content"
                     >
                       {item.link}
-                    </Link>
+                    </Link>}
+
                     <HtmlContent
                       value={item.description}
                       onChange={(newValue) =>
@@ -182,7 +188,9 @@ const Projects = ({ onProjectChange }) => {
                                             "outline-dashed outline-2 outline-gray-400 bg-white dnd-item-dragging"
                                           }`}
                                 >
-                                  <DragHandle dragHandleProps={provided.dragHandleProps} />
+                                  <DragHandle
+                                    dragHandleProps={provided.dragHandleProps}
+                                  />
                                   <AchievementItem
                                     achievement={achievement}
                                     index={subIndex}

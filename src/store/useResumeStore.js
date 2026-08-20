@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { getDefaultResumeData } from '../components/utility/DefaultResumeData';
 import { getContrastColor } from '../utils/getContrastColor';
+import { mergeSectionData } from '../lib/ai/merge';
 
 
 const useResumeStore = create((set, get) => ({
@@ -81,9 +82,7 @@ const useResumeStore = create((set, get) => ({
     const stored = localStorage.getItem('atsresume-data');
     if (stored) {
       try {
-        const resumeData = JSON.parse(stored)
-        set({ resumeData });
-        console.log(resumeData)
+        set({ resumeData: JSON.parse(stored) });
       } catch (e) {
         console.error('Failed to parse stored resume data', e);
       }
@@ -110,6 +109,20 @@ const useResumeStore = create((set, get) => ({
     const updatedResume = { ...get().resumeData, [prop]: newProp };
     localStorage.setItem('atsresume-data', JSON.stringify(updatedResume));
     set({ resumeData: updatedResume });
+  },
+
+  // AI-generated content application
+  applyFullResume: (aiData) => {
+    const updatedData = { ...get().resumeData, ...aiData };
+    localStorage.setItem('atsresume-data', JSON.stringify(updatedData));
+    set({ resumeData: updatedData });
+  },
+
+  mergeSection: (prop, data, mode = 'append') => {
+    const merged = mergeSectionData(prop, get().resumeData[prop], data, mode);
+    const updatedData = { ...get().resumeData, [prop]: merged };
+    localStorage.setItem('atsresume-data', JSON.stringify(updatedData));
+    set({ resumeData: updatedData });
   },
 }));
 

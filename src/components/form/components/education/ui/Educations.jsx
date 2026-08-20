@@ -5,6 +5,7 @@ import useResumeStore from "../../../../../store/useResumeStore";
 import Education from "../components/Education";
 import { MdAddCircle } from "react-icons/md";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
+import SectionAiButton from "../../../../ai/SectionAiButton";
 
 const Educations = () => {
   const brandContrast = useResumeStore((s) => s.brandContrast);
@@ -14,7 +15,7 @@ const Educations = () => {
 
   return (
     <div className="flex-col-gap-2" id="form-section-education">
-      <h2 className="input-title">{t("education.title")}</h2>
+      <h2 className="input-title">{t("education.title")}<SectionAiButton section="education" /></h2>
 
       {education.map((education, index) => (
         <Education key={index} education={education} index={index} />

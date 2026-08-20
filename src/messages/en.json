@@ -211,5 +211,41 @@
   "date": {
     "locale": "en-US",
     "present": "Present"
+  },
+  "aiPanel": {
+    "title": "AI Resume Generator",
+    "targetLabel": "Target",
+    "targets": {
+      "full": "Full Resume",
+      "summary": "Summary",
+      "education": "Education",
+      "workExperience": "Work Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "languages": "Languages",
+      "certifications": "Certifications"
+    },
+    "promptLabel": "Prompt",
+    "promptPlaceholder": "Describe the resume you want to generate...",
+    "generateButton": "Generate",
+    "generatingLabel": "Generating...",
+    "cancelButton": "Cancel",
+    "applyButton": "Apply",
+    "discardButton": "Discard",
+    "apiKeyLabel": "API Key",
+    "modelIdLabel": "Model ID",
+    "baseUrlLabel": "Base URL",
+    "providerLabel": "Provider",
+    "fileDropzoneLabel": "Attachments",
+    "fileDropzoneText": "Drag & drop files here or click to browse",
+    "browseFiles": "Browse files",
+    "charCount": "Characters",
+    "truncationWarning": "File truncated at 24k chars",
+    "errorPrefix": "Error",
+    "reviewFullResume": "Review Generated Resume",
+    "reviewSection": "Review Section Changes",
+    "generateWithAi": "Generate with AI",
+    "expand": "Expand",
+    "collapse": "Collapse"
   }
 }

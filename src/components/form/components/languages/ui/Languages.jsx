@@ -5,6 +5,7 @@ import useResumeStore from "../../../../../store/useResumeStore";
 import LanguageLine from "../components/LanguageLine";
 import { MdAddCircle } from "react-icons/md";
 import { useTranslations } from "../../../../../i18n/I18nProvider";
+import SectionAiButton from "../../../../ai/SectionAiButton";
 
 const Languages = () => {
   const t = useTranslations();
@@ -13,7 +14,7 @@ const Languages = () => {
   const brandContrast = useResumeStore((s) => s.brandContrast);
   return (
     <div className="flex-col-gap-2" id="form-section-languages">
-      <h3 className="input-title">{t("languages.title")}</h3>
+      <h3 className="input-title">{t("languages.title")}<SectionAiButton section="languages" /></h3>
 
       {languages.map((lang, index) => (
         <LanguageLine
