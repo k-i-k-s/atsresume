@@ -59,6 +59,9 @@ const Projects = ({ onProjectChange }) => {
   const t = useTranslations();
   const { projects } = useResumeStore((state) => state.resumeData);
   const focusFormSection = useResumeStore((state) => state.focusFormSection);
+  if (!projects || projects.length === 0) {
+    return null;
+  }
 
   // Handler for project field changes
   const handleProjectFieldChange = (index, fieldName, newValue) => {
