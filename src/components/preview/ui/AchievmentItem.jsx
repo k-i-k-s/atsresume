@@ -15,26 +15,49 @@ const AchievementItem = ({
     }
   }, [achievement]);
 
+  // A row holding only whitespace or a browser-inserted <br> is empty.
+  const isEmpty = () =>
+    !itemRef.current || itemRef.current.textContent.trim() === "";
+
   const save = () => {
     if (itemRef.current && onChange) {
-      onChange(itemRef.current.innerHTML.replace("<br>", ""));
+      onChange(
+        isEmpty() ? "" : itemRef.current.innerHTML.replace(/<br>/g, ""),
+      );
     }
   };
 
+  // Move the caret to the row inserted right after this one.
+  const focusNextEditable = () => {
+    requestAnimationFrame(() => {
+      const editables = Array.from(
+        document.querySelectorAll('[contenteditable="true"]'),
+      );
+      const currentPos = editables.indexOf(itemRef.current);
+      const next = currentPos >= 0 ? editables[currentPos + 1] : null;
+      if (!next) return;
+      next.focus();
+      const range = document.createRange();
+      range.selectNodeContents(next);
+      range.collapse(false);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    });
+  };
+
   const handleKeyDown = (e) => {
-    console.log(e.key, itemRef.current);
     if (e.key === "Enter") {
       e.preventDefault();
       if (onAddNew) {
         save();
         onAddNew(index);
+        focusNextEditable();
       }
-    }
-
-    if (e.key === "Backspace" && itemRef.current.innerHTML === "") {
-      console.log("backspace");
+    } else if (e.key === "Backspace" && isEmpty()) {
+      e.preventDefault();
       save();
-      onRemove(index);
+      if (onRemove) onRemove(index);
     }
   };
 

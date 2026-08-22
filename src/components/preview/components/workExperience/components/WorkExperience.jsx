@@ -27,6 +27,9 @@ const WorkExperience = ({ item, index }) => {
   const handleSimpleChange = (prop, newValue) =>
     handleDeepChange("workExperience")(index, prop, newValue);
 
+  const currentItem = () =>
+    useResumeStore.getState().resumeData.workExperience[index];
+
   const handleKeyAchievementsChange = (newAchievements) =>
     // Join with newlines to preserve original format
     handleDeepChange("workExperience")(
@@ -36,9 +39,10 @@ const WorkExperience = ({ item, index }) => {
     );
 
   const handleAddNewAchievement = (insertIndex) => {
+    const current = currentItem();
     const currentAchievements =
-      typeof item.keyAchievements === "string"
-        ? item.keyAchievements.split("\n")
+      typeof current.keyAchievements === "string"
+        ? current.keyAchievements.split("\n")
         : [];
     const newAchievements = [
       ...currentAchievements.slice(0, insertIndex + 1),
@@ -49,9 +53,10 @@ const WorkExperience = ({ item, index }) => {
   };
 
   const handleRemoveAchievement = (removeIndex) => {
+    const current = currentItem();
     const currentAchievements =
-      typeof item.keyAchievements === "string"
-        ? item.keyAchievements.split("\n")
+      typeof current.keyAchievements === "string"
+        ? current.keyAchievements.split("\n")
         : [];
     const newAchievements = [
       ...currentAchievements.slice(0, removeIndex),
@@ -68,9 +73,10 @@ const WorkExperience = ({ item, index }) => {
     );
 
   const handleAddNewResponsibility = (insertIndex) => {
+    const current = currentItem();
     const currentResponsibilities =
-      typeof item.responsibilities === "string"
-        ? item.responsibilities.split("\n")
+      typeof current.responsibilities === "string"
+        ? current.responsibilities.split("\n")
         : [];
     const newResponsibilities = [
       ...currentResponsibilities.slice(0, insertIndex + 1),
@@ -81,9 +87,10 @@ const WorkExperience = ({ item, index }) => {
   };
 
   const handleRemoveResponsibility = (removeIndex) => {
+    const current = currentItem();
     const currentResponsibilities =
-      typeof item.responsibilities === "string"
-        ? item.responsibilities.split("\n")
+      typeof current.responsibilities === "string"
+        ? current.responsibilities.split("\n")
         : [];
     const newResponsibilities = [
       ...currentResponsibilities.slice(0, removeIndex),

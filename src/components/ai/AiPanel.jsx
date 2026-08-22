@@ -115,7 +115,7 @@ const AiPanel = forwardRef(function AiPanel({ resumeData, onApply }, ref) {
   };
 
   return (
-    <div ref={panelWrapperRef} id="ai-panel" className="mt-4 rounded-lg border p-3" style={{ borderColor: 'var(--brand-text)' }}>
+    <div ref={panelWrapperRef} id="ai-panel" className="my-6 rounded-lg border p-3" style={{ borderColor: 'var(--brand-text)' }}>
       {/* Collapsible header */}
       <button
         type="button"

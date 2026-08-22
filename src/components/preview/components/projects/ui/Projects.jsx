@@ -43,7 +43,7 @@ const Projects = () => {
 
   // Handler for adding a new achievement when pressing Enter on an item
   const handleAddNewAchievement = (projectIndex, insertIndex) => {
-    const project = projects[projectIndex];
+    const project = useResumeStore.getState().resumeData.projects[projectIndex];
     const currentAchievements =
       typeof project.keyAchievements === "string"
         ? project.keyAchievements.split("\n")
@@ -56,9 +56,8 @@ const Projects = () => {
     handleKeyAchievementsChange(projectIndex, newAchievements);
   };
 
-  // Handler for removing an achievement (Backspace on an empty item)
   const handleRemoveAchievement = (projectIndex, removeIndex) => {
-    const project = projects[projectIndex];
+    const project = useResumeStore.getState().resumeData.projects[projectIndex];
     const currentAchievements =
       typeof project.keyAchievements === "string"
         ? project.keyAchievements.split("\n")
