@@ -11,7 +11,7 @@ const WorkExperience = ({ workExperience, index }) => {
   const setResumeData = useResumeStore((state) => state.setResumeData);
   const t = useTranslations();
   const brandContrast = useResumeStore((s) => s.brandContrast);
-  const handleWorkExperience = (resumeData, e, index) => {
+  const handleWorkExperience = (e, index) => {
     const newWorkExperience = [...resumeData.workExperience];
     newWorkExperience[index][e.target.name] = e.target.value;
     setResumeData({ ...resumeData, workExperience: newWorkExperience });
@@ -22,10 +22,11 @@ const WorkExperience = ({ workExperience, index }) => {
       <div className="flex-1">
         <input
           type="text"
+          name="company"
           className="w-full other-input"
           value={workExperience.company}
           onChange={(e) =>
-            handleWorkExperience(resumeData, setResumeData, e, index)
+            handleWorkExperience(e, index)
           }
         />
         <input
@@ -35,7 +36,7 @@ const WorkExperience = ({ workExperience, index }) => {
           className="w-full other-input"
           value={workExperience.position}
           onChange={(e) =>
-            handleWorkExperience(resumeData, setResumeData, e, index)
+            handleWorkExperience(e, index)
           }
         />
         <textarea
@@ -46,7 +47,7 @@ const WorkExperience = ({ workExperience, index }) => {
           value={workExperience.description}
           maxLength="250"
           onChange={(e) =>
-            handleWorkExperience(resumeData, setResumeData, e, index)
+            handleWorkExperience(e, index)
           }
         />
         <textarea
@@ -56,7 +57,7 @@ const WorkExperience = ({ workExperience, index }) => {
           className="w-full other-input h-40"
           value={workExperience.responsibilities}
           onChange={(e) =>
-            handleWorkExperience(resumeData, setResumeData, e, index)
+            handleWorkExperience(e, index)
           }
         />
         <textarea
@@ -66,7 +67,7 @@ const WorkExperience = ({ workExperience, index }) => {
           className="w-full other-input h-40"
           value={workExperience.keyAchievements}
           onChange={(e) =>
-            handleWorkExperience(resumeData, setResumeData, e, index)
+            handleWorkExperience(e, index)
           }
         />
         <div className={"w-fill flex-wrap-gap-2"}>
@@ -77,7 +78,7 @@ const WorkExperience = ({ workExperience, index }) => {
             className="flex-1 m-0 other-input"
             value={workExperience.startYear}
             onChange={(e) =>
-              handleWorkExperience(resumeData, setResumeData, e, index)
+              handleWorkExperience(e, index)
             }
           />
           <input
@@ -87,7 +88,7 @@ const WorkExperience = ({ workExperience, index }) => {
             className="flex-1 m-0 other-input"
             value={workExperience.endYear}
             onChange={(e) =>
-              handleWorkExperience(resumeData, setResumeData, e, index)
+              handleWorkExperience(e, index)
             }
           />
         </div>

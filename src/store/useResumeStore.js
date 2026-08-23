@@ -13,8 +13,9 @@ const useResumeStore = create((set, get) => ({
 
   // Basic setters
   setResumeData: (data) => {
-    localStorage.setItem('atsresume-data', JSON.stringify(data));
-    set({ resumeData: data });
+    const next = typeof data === "function" ? data(get().resumeData) : data;
+    localStorage.setItem('atsresume-data', JSON.stringify(next));
+    set({ resumeData: next });
   },
 
   setFormClose: (value) => set({ formClose: value }),

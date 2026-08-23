@@ -2,12 +2,14 @@ import LanguageOption from "../ui/LanguageOption";
 import LanguageSelect from "../ui/LanguageSelect";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "../../../../../i18n/navigation";
+import useResumeStore from "../../../../../store/useResumeStore";
 
 const LanguageSelector = () => {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("languageSelector");
+  const resetResumeData = useResumeStore((s) => s.resetResumeData);
 
   const locales = [
     { code: "en", emoji: "🇺🇸" },
@@ -15,6 +17,8 @@ const LanguageSelector = () => {
   ];
 
   const handleLanguageChange = (e) => {
+    // The warning below the selector promises a data reset — honor it.
+    resetResumeData(e.target.value);
     router.replace(pathname, { locale: e.target.value });
   };
 

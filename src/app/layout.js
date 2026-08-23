@@ -1,5 +1,9 @@
 import "../styles/globals.css";
 
 export default function RootLayout({children}) {
-  return children;
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }

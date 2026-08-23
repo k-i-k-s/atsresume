@@ -9,6 +9,7 @@ const Education = ({ education, index }) => {
   const t = useTranslations();
   const brandContrast = useResumeStore((s) => s.brandContrast);
   const setResumeData = useResumeStore((state) => state.setResumeData);
+  const resumeData = useResumeStore((state) => state.resumeData);
 
   const handleEducation = (e, index) => {
     const newEducation = [...resumeData.education];
@@ -25,7 +26,7 @@ const Education = ({ education, index }) => {
           name="school"
           className="w-full other-input"
           value={education.school}
-          onChange={(e) => handleEducation(resumeData, setResumeData, e, index)}
+          onChange={(e) => handleEducation(e, index)}
         />
         <input
           type="text"
@@ -33,7 +34,7 @@ const Education = ({ education, index }) => {
           name="degree"
           className="w-full other-input"
           value={education.degree}
-          onChange={(e) => handleEducation(resumeData, setResumeData, e, index)}
+          onChange={(e) => handleEducation(e, index)}
         />
         <div className="flex-wrap-gap-2">
           <input
@@ -43,7 +44,7 @@ const Education = ({ education, index }) => {
             className="flex-1 m-0 other-input"
             value={education.startYear}
             onChange={(e) =>
-              handleEducation(resumeData, setResumeData, e, index)
+              handleEducation(e, index)
             }
           />
           <input
@@ -53,7 +54,7 @@ const Education = ({ education, index }) => {
             className="flex-1 m-0 other-input"
             value={education.endYear}
             onChange={(e) =>
-              handleEducation(resumeData, setResumeData, e, index)
+              handleEducation(e, index)
             }
           />
         </div>

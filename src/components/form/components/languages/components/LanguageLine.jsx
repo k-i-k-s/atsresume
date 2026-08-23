@@ -11,6 +11,7 @@ const LanguageLine = ({ lang, index }) => {
     (state) => state.resumeData,
   );
   const brandContrast = useResumeStore((s) => s.brandContrast);
+  const setResumeData = useResumeStore((state) => state.setResumeData);
 
   return (
     <div className="flex gap-5 items-center">
